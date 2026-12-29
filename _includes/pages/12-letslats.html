@@ -1,0 +1,49 @@
+<article class="page" id="letslats" aria-label="2페이지 · Let’s LATS" style="white-space:normal;word-break:keep-all">
+    <header class="run-head" aria-hidden="true"><span>SONG JAEWON / DEVELOPER PORTFOLIO</span><span>01 / OVERVIEW</span></header>
+
+    <p class="kicker">TEAM PROJECT</p>
+    <h2 class="ptitle">Let’s LATS</h2>
+    <p class="psub">LG전자 시스템에어컨 설계 프로그램 LATS용 초안 생성</p>
+    <p class="pmeta">2026.11 – 12 · LG전자 AX School · 5인 팀 · 최우수상(2026.12.23) · CAD 도면 총 21장 검증(기존 18장, 신규 3장)</p>
+    <p class="lead" style="margin-top:8pt">설계사는 LATS에서 배관 길이와 높이 차가 설치 기준에 맞는지 검사합니다. 받은 도면을 다시 그려야 해서<br>원도면에서 배관 길이를 계산하고 설계사가 확정한 계통만 LATS에서 열 수 있는 SHD 초안으로 만들었습니다.</p>
+    <h3 id="lats-role" class="sh" style="margin-top:7pt">담당 범위</h3>
+    <div class="lead-role" style="margin-top:6pt">
+        <div class="who"><strong>송재원 팀장</strong><span>서비스 기획, AI와 백엔드 개발</span></div>
+        <p>Python 도면 판독과 배관 길이 계산<br>문서 대조, AI 호출 모듈, SHD 생성</p>
+        <p>Spring Boot 분석 및 검토 API, DB 작업 큐<br>Docker 배포, GitHub Actions로 테스트 자동화</p>
+    </div>
+    <div style="display:grid;grid-template-columns:144pt 1fr;gap:12pt;margin-top:7pt">
+    <section>
+    <h3 id="lats-flow" class="sh" style="margin-top:0">사용자 흐름</h3>
+    <ol class="steps lats-steps" style="margin-top:6pt">
+        <li><span class="n">01</span><strong>도면 등록</strong><p>DWG 또는 DXF 도면과 관련 문서 업로드</p></li>
+        <li><span class="n">02</span><strong>판독 기준 확인</strong><p>단위와 층을 설정하고 레이어 용도 확인</p></li>
+        <li><span class="n">03</span><strong>원도면 대조</strong><p>길이와 높이 차를 확인해 확정 또는 보류</p></li>
+        <li><span class="n">04</span><strong>LATS에서 검증</strong><p>확정한 계통의 SHD 초안을 열어 시스템 검사</p></li>
+    </ol>
+    </section>
+    <section>
+    <h3 id="lats-arch" class="sh" style="margin-top:0">시스템 아키텍처</h3>
+    <figure style="margin-top:6pt">
+        <a href="projects.html#lats-arch"><img src="image/LetsLATS/architecture.png" width="1671" height="941" style="display:block;width:100%;height:auto;margin:auto" alt="Let’s LATS 시스템 구성. 웹과 앱에서 Nginx를 거쳐 Spring Boot로 요청을 보냅니다. Python 워커는 PostgreSQL에서 작업을 가져와 AI 모델을 호출하고 SHD 파일을 생성합니다. 원도면과 초안은 S3에 저장합니다."></a>
+        <figcaption class="note" style="margin-top:5pt">백엔드와 인프라를 함께 맡아 시연 일정에 맞춰 EC2 한 대에 배포하고 도면은 S3에 저장했습니다. Docker Compose로 웹, Nginx, API, 워커, DB를 나눠 판독 규칙을 고칠 때 워커만 다시 배포했습니다.</figcaption>
+    </figure>
+    </section>
+    </div>
+    <p id="lats-review" class="lead" style="margin-top:6pt">도면 한 장의 3계통을 검산한 결과, 34구간 모두 길이 오차가 5cm 이내였고 엘보 수도 일치했습니다.</p>
+    <h3 class="sh" id="lats-queue" style="margin-top:7pt">워커 재시작 후 분석이 멈춘 원인</h3>
+    <p class="lead" style="margin-top:5pt">워커를 강제 종료해도 DB에는 ‘실행 중’으로 남았습니다. 새 워커는 ‘대기 중’만 조회해 작업을 놓쳤습니다.<br>10분간 갱신이 없으면 다른 워커가 다시 맡고 DB에 저장할 때 실행 번호를 대조했습니다. 그런데 그 전에 올린<br>도면 배경은 이전 워커가 덮어쓸 수 있었습니다. 그래서 배경 파일 이름에도 실행 번호를 붙였습니다.</p>
+    <p class="note" style="margin-top:6pt">로컬 Docker Compose에서 강제 종료 후 즉시 재시작(전후 각 1회) · 수정 전 673초까지 재실행 없음 → 수정 후 614초 뒤 검토 대기 도달</p>
+    <h3 class="sh" id="lats-download" style="margin-top:7pt">SHD 다운로드 완료 판정</h3>
+    <table class="tbl download-check" style="margin-top:5pt">
+        <colgroup><col style="width:110pt"><col></colgroup>
+        <tbody>
+            <tr><th scope="row">① 완료 0건</th><td>운영 사이트에서 파일 15개를 받고 해시도 대조했지만 완료는 0건이었습니다.</td></tr>
+            <tr><th scope="row">② 목록 API 대조</th><td>화면은 검토 요약으로 완료를 판정했지만 목록 응답에 이 값이 없었습니다.</td></tr>
+            <tr><th scope="row">③ 완료 기준 변경</th><td>목록 API에 계통별 다운로드 현황을 넣었습니다. 미연결 계통이 없고 대상 계통의 최신 SHD를 모두 받으면 완료로 표시했습니다.</td></tr>
+            <tr><th scope="row">④ 배포 후 재시험</th><td>4/4계통을 받은 두 작업은 완료, 7/8계통을 받은 작업은 ‘확인 필요’였습니다.</td></tr>
+        </tbody>
+    </table>
+    <p class="links" style="margin-top:5pt"><a href="projects.html#lats-dwg">구형 DWG 오류 ↗</a>　·　<a href="projects.html#lats-feedback">프로젝트 피드백 ↗</a>　·　<a href="projects.html#lats-review">원도면 검토 ↗</a>　·　<a href="#lats-ai">AI 배관 연결 검증</a>　·　<a href="https://letslats.lat/">서비스 열기 ↗</a></p>
+    <footer class="run-foot" aria-hidden="true"><span>송재원 · AI Service Backend</span><span>02 / 13</span></footer>
+</article>

@@ -1,0 +1,186 @@
+:root {
+  --color-primary: #18181b;
+  --color-secondary: #3f3f46;
+  --color-accent: #2563eb;
+  --color-background: #fafafa;
+  --color-foreground: #09090b;
+  --color-border: #e4e4e7;
+}
+body {
+  margin: auto;
+  width: min(88%, 1120px);
+  color: var(--color-foreground);
+  background: var(--color-background);
+  font: 16px/1.6 "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  word-break: keep-all;
+}
+a { color: inherit; text-decoration: none }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px }
+main h2[tabindex="-1"]:focus { outline: none }
+main h2[tabindex="-1"]:focus-visible { text-decoration: underline; text-underline-offset: .2em }
+header, nav, .brand, h3 { display: flex; align-items: center }
+header { height: 76px; justify-content: space-between; border-bottom: 2px solid var(--color-primary) }
+header a { display: flex; align-items: center; min-height: 44px }
+nav { gap: 2em; font-size: 14px; font-weight: 600 }
+header button { display: none }
+details { position: relative }
+summary { cursor: pointer; list-style: none; padding: 12px 0 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "⌄"; margin-left: 5px }
+details[open] summary { color: var(--color-accent) }
+details div {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: -16px;
+  width: 190px;
+  max-height: 65vh;
+  overflow: auto;
+  padding: 6px;
+  background: white;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 32px #1725541c;
+}
+details a { min-height: 44px; padding: 0 10px; font-size: 14px }
+details a:hover, details a:focus-visible { background: #eff6ff }
+details:last-child div { left: auto; right: 0 }
+.brand { font-size: 20px; font-weight: 750; letter-spacing: -.04em; gap: 10px }
+.role, span, sup, a:hover, section a { color: var(--color-accent) }
+.role { font: bold 13px/1.6 Consolas, monospace }
+h1 { margin: 0; font-size: clamp(34px,5vw,68px); line-height: 1.25; letter-spacing: -.075em }
+p { margin: 0; color: var(--color-secondary); letter-spacing: -.035em }
+h1 strong, p strong { color: var(--color-accent); font-weight: 700 }
+p strong { white-space: nowrap }
+.result { color: #006450; white-space: nowrap }
+.intro { margin: 14px 0 52px; font-size: 18px }
+#profile, .resume-row { display: grid; column-gap: 4%; padding: 24px 0; line-height: 1.65 }
+#profile { grid-template-columns: 1fr 35%; align-items: center; padding-block: 32px; scroll-margin-top: 240px }
+#profile h1 { font-size: clamp(38px,4vw,58px); font-weight: 800 }
+#profile .intro { margin: 4px 0 16px; font-size: 21px; color: var(--color-accent); font-weight: 700 }
+#profile p { max-width: 39em; text-wrap: pretty }
+#profile p + p { margin-top: 8px }
+#gallery dl { margin: 0 }
+#gallery dl div { display: grid; grid-template-columns: 160px 1fr; gap: 12px }
+#gallery dl div + div { margin-top: 7px }
+#gallery dt { color: var(--color-primary); font-weight: 650 }
+#gallery dd { font-size: 16px; color: var(--color-secondary); font-weight: 400; letter-spacing: -.025em }
+#gallery .contact dl div { grid-template-columns: 92px 1fr }
+.contact { border-left: 1px solid var(--color-border); padding-left: 28px }
+.contact dd a { overflow-wrap: anywhere }
+.resume-row { grid-template-columns: 17% 1fr; border-top: 1px solid var(--color-border) }
+.resume-row h2, #work { margin: 0; font-size: 22px; line-height: 1.45; letter-spacing: -.045em }
+#gallery .schooling dl div { grid-template-columns: 1fr 1.35fr auto; align-items: baseline }
+#gallery .education dl div + div { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--color-border) }
+.schooling dd:last-child { font-variant-numeric: tabular-nums; text-align: right }
+#skills dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px }
+#gallery #skills dl div { grid-template-columns: 98px 1fr; margin: 0; gap: 6px }
+#work { scroll-margin-top: 16px; border-top: 1px solid var(--color-primary); padding-block: 24px 16px }
+.project-list > * { display: grid; grid-template-columns: 21% 1fr 22%; column-gap: 3%; align-items: baseline }
+.column-labels { background: #f1f4f8; padding: 10px 14px; font-size: 14px; color: var(--color-secondary) }
+.project-list a { padding: 21px 14px; border-bottom: 1px solid var(--color-border) }
+.project-list a:hover, .project-list a:focus-visible { background: #eff6ff }
+.project-list h3 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.04em; line-height: 1.4 }
+.project-list h3::after { content: "↗"; color: var(--color-accent); font-size: 15px; margin-left: 8px }
+.project-name p, .project-list .stack { font-size: 14px; overflow-wrap: anywhere }
+.outcome p:first-child { color: var(--color-primary); margin-bottom: 4px }
+.outcome b { color: var(--color-accent) }
+main { padding-bottom: 72px }
+main:has(article:not([hidden])) {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 6%;
+  padding-top: 48px;
+}
+aside { position: sticky; top: 24px; align-self: start; max-height: 88vh; overflow: auto }
+aside a { display: block; padding: 9px 14px; font-weight: 600; font-size: 14px; color: var(--color-secondary) }
+aside nav { display: block }
+aside > a { margin-bottom: 24px; color: var(--color-primary) }
+aside a[aria-current], aside a:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 5px }
+article .role { margin: 6px 0 12px; letter-spacing: .035em }
+article h1 { letter-spacing: -.055em }
+article h2 { margin: 56px 0 14px; padding-top: 24px; border-top: 1px solid var(--color-border); scroll-margin-top: 12px }
+article p { max-width: 670px; line-height: 1.85; margin-bottom: 20px; overflow-wrap: anywhere }
+article .intro { font-size: 20px; margin-bottom: 32px; line-height: 1.65 }
+#letslats p strong { white-space: normal }
+#letslats figure { margin: 24px 0 }
+#letslats figure a { margin: 0; border: 0; padding: 0; cursor: zoom-in }
+#letslats .shd-output { max-width: 566px }
+#letslats table { width: 100%; border-collapse: collapse; margin-bottom: 18px; text-align: left; font-size: 14px }
+#letslats caption { text-align: left; color: var(--color-secondary); margin-bottom: 8px }
+#letslats th, #letslats td { padding: 10px 4px; border-bottom: 1px solid var(--color-border) }
+article img { display: block; width: 100%; border-radius: 10px; border: 1px solid var(--color-border); box-sizing: border-box }
+article a { display: block; color: var(--color-accent); margin-top: 32px; font-weight: 600 }
+article a:last-child { padding-top: 24px; border-top: 1px solid #ddd }
+article ul { padding-left: 1.3em; color: var(--color-secondary); line-height: 1.85; margin: 0 0 24px }
+article li::marker { color: var(--color-accent) }
+article dl, .pipeline, .mobile-shots { display: flex; margin: 0 }
+article dl { gap: 24px; flex-wrap: wrap; justify-content: space-between; padding: 0 }
+dt { font-size: 14px; color: var(--color-secondary) }
+dd { margin: 0; color: var(--color-accent); font-size: 28px; font-weight: bold; letter-spacing: -.05em }
+article .architecture-link { margin: 0 0 18px }
+.pipeline { list-style: none; color: var(--color-accent); align-items: center; justify-content: space-between; font-weight: bold; padding: 0 }
+.pipeline li + li::before { content: "→"; margin-right: 1.5em; color: var(--color-secondary) }
+.screens, .mobile-shots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px }
+.mobile-shots { grid-template-columns: repeat(4,minmax(0,1fr)); background: #d8edee; padding: 32px; border-radius: 16px; gap: 14px }
+figure { margin: 0 }
+figcaption { margin-top: 6px; color: var(--color-secondary); font-size: 14px }
+@media screen and (min-width:901px) {
+  body { zoom: 0.8 }
+}
+@media(max-width:1100px) {
+  #profile { grid-template-columns: 1fr 310px }
+  .contact { padding-left: 16px }
+  header { flex-wrap: wrap; height: auto; padding: 8px 0 }
+  header button { display: flex; align-items: center; min-height: 44px }
+  header button { font: inherit; color: var(--color-accent); background: none; border: 0; padding: 0; cursor: pointer }
+  header button::after { content: "⌄"; margin-left: 4px }
+  header button[aria-expanded="true"]::after { content: "⌃" }
+  #project-menu { display: none; order: 1; width: 100% }
+  header:has(button[aria-expanded="true"]) #project-menu { display: block }
+  #project-menu div { position: static; width: auto; box-shadow: none }
+  #project-menu a { padding-block: 0 }
+}
+@media(max-width:900px) {
+  #profile, .resume-row { grid-template-columns: 1fr; gap: 16px; padding: 24px 0 }
+  .contact { padding-left: 0; border: 0 }
+  #profile .intro { font-size: 18px }
+  .resume-row h2 { margin-bottom: 0 }
+  #gallery .schooling dl div { grid-template-columns: 1fr auto; gap: 3px 10px }
+  .schooling dd:first-of-type { grid-column: 1 / -1; grid-row: 2 }
+  #gallery .schooling dd:last-child { font-size: 14px }
+  #skills dl { grid-template-columns: 1fr }
+}
+@media(max-width:720px) {
+  main:has(article:not([hidden])) { display: block; padding-top: 16px }
+  aside { position: static; margin-bottom: 25px }
+  aside nav { display: none }
+  aside > a { padding: 8px 0; margin: 0 }
+  article .intro { font-size: 17px }
+  article h2 { font-size: 22px; margin-top: 36px }
+  article dl { gap: 10px }
+  article dl div { width: 100%; display: flex; align-items: center; justify-content: space-between }
+  dd { font-size: 20px }
+  .pipeline { flex-direction: column; align-items: flex-start }
+  .pipeline li + li::before { content: "↓"; display: block; margin: 5px 0 }
+  .user-flow { grid-template-columns: 1fr 1fr }
+  .screens { grid-template-columns: 1fr }
+  .mobile-shots { grid-template-columns: 1fr 1fr; padding: 15px }
+  .column-labels { display: none }
+  .project-list a { grid-template-columns: 1fr; padding: 22px 0; gap: 10px }
+  .project-name h3 { justify-content: space-between }
+  .project-list .stack { color: var(--color-accent) }
+  #gallery .schooling dl div { grid-template-columns: 1fr; gap: 2px }
+  .schooling dd:first-of-type { grid-row: auto }
+  #gallery .schooling dd:last-child { text-align: left }
+  #gallery #skills dl div { grid-template-columns: 1fr; gap: 0 }
+  #profile p:not(.intro) { font-size: 15px }
+  nav { gap: 12px; font-size: 12px }
+  .brand { font-size: 16px }
+  .intro { font-size: 16px; margin-bottom: 32px }
+  .role { font-size: 11px }
+}
+
+#letslats .architecture-link { display:block; max-width:680px; cursor:zoom-in }
+#letslats .architecture-link img { height:auto }
+
+#letslats :is(#lats-dwg, #lats-download) + p + table th[scope="row"] { width: 26%; vertical-align: top }

@@ -7,7 +7,7 @@
     function fit() {
         var tocOpen = wide.matches && !root.classList.contains('toc-collapsed');
         var available = root.clientWidth - 32 - (tocOpen ? TOC_WIDTH_PX : 0);  // 32는 .doc 좌우 패딩
-        var zoom = Math.min(1.2, available / PAGE_WIDTH_PX);  // 너무 커지지 않게 1.2배까지만
+        var zoom = Math.min(wide.matches ? 0.96 : 1.2, available / PAGE_WIDTH_PX);
         root.style.setProperty('--zoom', zoom.toFixed(4));
     }
     fit();
