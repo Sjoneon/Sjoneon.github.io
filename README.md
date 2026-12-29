@@ -2,7 +2,7 @@
 
 > AI 서비스 백엔드 개발자
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-sjoneon.github.io-27374D?style=flat-square)](https://sjoneon.github.io/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-sjoneon.github.io-27374D?style=flat-square)](https://sjoneon.github.io/projects/)
 [![GitHub](https://img.shields.io/badge/GitHub-Sjoneon-181717?style=flat-square&logo=github)](https://github.com/Sjoneon)
 [![Email](https://img.shields.io/badge/Email-spdjdps1649@gmail.com-EA4335?style=flat-square&logo=gmail)](mailto:spdjdps1649@gmail.com)
 
@@ -93,7 +93,7 @@ DaySync에서는 변경할 일정을 찾지 못하면 저장을 막고 채팅으
 - **완료 판정** · SHD 파일 15개를 받았는데 완료 작업이 0건으로 표시되는 문제를 재현했습니다. 검토 버전과 파일 해시를 대조해 4계통을 모두 받은 두 작업과 8계통 중 7개를 받은 작업을 구분했습니다.
 - **실제 파일 검증** · 기존 도면의 48계통 중 필수 값이 확인된 11계통을 LATS에 가져와 저장하고 다시 열었습니다. 장비 모델 105개와 배관 길이 177개가 일치했습니다. 1계통에 용량 주의가 떴습니다. 실내기 94대의 정격전력과 전류가 0으로 바뀌어 두 계통의 사본으로 시험했습니다. 속성 창에서 ‘확인’을 누른 7대는 원래 값으로 돌아왔습니다. ‘취소’를 누른 사본은 0으로 남았습니다. 나머지 87대는 아직 시험하지 않았습니다.
 
-[구형 DWG 변환 오류](https://sjoneon.github.io/projects.html#lats-dwg) · [발표 피드백](https://sjoneon.github.io/projects.html#lats-feedback) · [분석 워커 복구](https://sjoneon.github.io/projects.html#lats-queue) · [다운로드 완료 판정](https://sjoneon.github.io/projects.html#lats-download) · [AI 배관 연결 검증](https://sjoneon.github.io/projects.html#lats-ai) · [도면별 호출 비용](https://sjoneon.github.io/projects.html#lats-cost)
+[구형 DWG 변환 오류](https://sjoneon.github.io/projects/#lats-dwg) · [발표 피드백](https://sjoneon.github.io/projects/#lats-feedback) · [분석 워커 복구](https://sjoneon.github.io/projects/#lats-queue) · [다운로드 완료 판정](https://sjoneon.github.io/projects/#lats-download) · [AI 배관 연결 검증](https://sjoneon.github.io/projects/#lats-ai) · [도면별 호출 비용](https://sjoneon.github.io/projects/#lats-cost)
 
 ### HomeCare AI - 가전 고장 증상 기반 AI 상담 웹 서비스
 **2026.10.01 ~ 10.18 | LG전자 AX School 팀 프로젝트 (5명) | 팀장**
@@ -304,7 +304,7 @@ Java로 렌터카를 관리하는 데스크톱 앱을 만들었습니다. MVC로
 
 - **Email:** spdjdps1649@gmail.com
 - **GitHub:** [github.com/Sjoneon](https://github.com/Sjoneon)
-- **Portfolio:** [sjoneon.github.io](https://sjoneon.github.io/)
+- **Portfolio:** [sjoneon.github.io/projects/](https://sjoneon.github.io/projects/)
 
 ---
 
@@ -312,15 +312,15 @@ Java로 렌터카를 관리하는 데스크톱 앱을 만들었습니다. MVC로
 
 이 저장소에는 다음 파일들이 포함되어 있습니다:
 
-- `index.html` - 이력서와 프로젝트 5개를 선택해 볼 수 있는 웹 포트폴리오
-- `portfolio.html` - A4 13페이지 포트폴리오의 페이지 목록 (GitHub Pages가 `_includes/`의 파일을 합쳐 한 페이지로 만들고 인쇄나 PDF 저장 시 페이지 단위로 나뉨)
+- `projects/index.html` - 이력서와 프로젝트 5개를 선택해 볼 수 있는 웹 포트폴리오
+- `index.html` - A4 13페이지 포트폴리오의 페이지 목록 (GitHub Pages가 `_includes/`의 파일을 합쳐 한 페이지로 만들고 인쇄나 PDF 저장 시 페이지 단위로 나뉨)
 - `_includes/` - 페이지별 HTML, 목차, SVG 그림
 - `css/`, `js/` - 화면 스타일과 인쇄 설정, 화면 배율과 MCP 흐름도, 목차 동작
 - `image/` - 프로젝트 화면 및 아키텍처 다이어그램
 - `README.md` - 본 파일 (GitHub용 포트폴리오)
 
 **포트폴리오 보는 방법**
-1. https://sjoneon.github.io/     브라우저에서 열기
+1. https://sjoneon.github.io/projects/     브라우저에서 열기
 
 ---
 

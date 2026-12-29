@@ -1,7 +1,7 @@
 // 로컬에서는 Jekyll이 include를 합치지 않으므로 notes/preview.mjs의 결과를 연다.
 if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
-  for (const link of document.querySelectorAll('a[href^="portfolio.html#"]')) {
-    link.href = 'index_test_preview.html' + link.hash;
+  for (const link of document.querySelectorAll('a[href^="../#"]')) {
+    link.href = '../index_test_preview.html' + link.hash;
   }
 }
 
