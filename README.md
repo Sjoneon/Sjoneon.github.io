@@ -6,6 +6,8 @@
 [![GitHub](https://img.shields.io/badge/GitHub-Sjoneon-181717?style=flat-square&logo=github)](https://github.com/Sjoneon)
 [![Email](https://img.shields.io/badge/Email-spdjdps1649@gmail.com-EA4335?style=flat-square&logo=gmail)](mailto:spdjdps1649@gmail.com)
 
+> **이력서 다운로드 · 미완성** — 현재 버튼은 한 장짜리 PDF 이력서에 연결돼 있습니다. 표준 이력서 양식은 추후 반영할 예정입니다.
+
 ## 소개
 
 AI가 판단할 일과 서버가 직접 확인할 일을 나눠 설계합니다. Let’s LATS에서는 AI가 놓친 층간 배관을 원도면과 대조해 판독 규칙을 고쳤습니다. HomeCare AI에서는 AI가 수리비를 바꿔 쓰지 않도록 서버에서 근거 ID를 확인하고 제조사 원문을 보여 줬습니다.
