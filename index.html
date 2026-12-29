@@ -1,44 +1,452 @@
----
-layout: null
----
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>송재원 | AI Service Backend Developer Portfolio</title>
-<meta name="description" content="AI 서비스 백엔드 개발자 송재원의 포트폴리오. Let’s LATS의 배관 판독과 SHD 출력 검증, HomeCare AI의 상담 근거 검증, DaySync와 SOS의 서버 개발 경험을 소개합니다.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://sjoneon.github.io/">
-<meta property="og:title" content="송재원 | AI Service Backend Developer Portfolio">
-<meta property="og:description" content="송재원 | Let’s LATS에서 배관 판독을 보완하고 도면 분석 워커의 장애 복구를 구현했습니다.">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/projects.css">
-<link rel="stylesheet" href="css/toc.css">
-<link rel="stylesheet" href="css/print.css">
-</head>
-<body>
-{% include toc.html %}
-<main class="doc">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>송재원 — 백엔드 개발자 이력서</title>
+<link rel="stylesheet" href="css/gallery.css">
+<header>
+  <a href="#profile" class="brand">Song Jaewon</a>
+  <nav id="project-menu" aria-label="프로젝트 바로가기">
+    <details>
+      <summary>Let’s LATS</summary>
+      <div>
+        <a href="#letslats">프로젝트 개요</a>
+        <a href="#lats-role">담당 범위</a>
+        <a href="#lats-flow">사용자 흐름</a>
+        <a href="#lats-arch">시스템 아키텍처</a>
+        <a href="#lats-review">배관 길이와 원도면 대조</a>
+        <a href="#lats-dwg">구형 DWG 변환 오류</a>
+        <a href="#lats-queue">워커 장애 복구</a>
+        <a href="#lats-ai">AI 배관 연결 검증</a>
+        <a href="#lats-download">SHD 다운로드 완료 판정</a>
+        <a href="#lats-checks">LATS 파일 호환성 검증</a>
+        <a href="#lats-cost">도면 한 장당 AI 호출 비용</a>
+        <a href="#lats-feedback">프로젝트 피드백</a>
+      </div>
+    </details>
+    <details>
+      <summary>HomeCare AI</summary>
+      <div>
+        <a href="#homecare-ai">프로젝트 개요</a>
+        <a href="#hc-role">담당 범위</a>
+        <a href="#hc-arch">시스템 아키텍처</a>
+        <a href="#homecare-demo">서비스 시연</a>
+        <a href="#homecare-implementation">핵심 구현</a>
+        <a href="#hc-mcp">MCP 도구 흐름</a>
+        <a href="#homecare-server-validation">서버 검증 전후</a>
+        <a href="#hc-metrics">성과 지표</a>
+        <a href="#hc-trouble">트러블슈팅</a>
+        <a href="#hc-limits">남은 과제</a>
+      </div>
+    </details>
+    <details>
+      <summary>DaySync</summary>
+      <div>
+        <a href="#daysync">프로젝트 개요</a>
+        <a href="#ds-role">담당 범위</a>
+        <a href="#ds-features">주요 기능</a>
+        <a href="#ds-flow">AI 요청 흐름</a>
+        <a href="#ds-checks">실행 전 확인</a>
+        <a href="#ds-data">저장 구조</a>
+        <a href="#daysync-architecture">시스템 아키텍처</a>
+        <a href="#ds-trouble">트러블슈팅</a>
+        <a href="#ds-lessons">배운 점</a>
+        <a href="#ds-limits">남은 과제</a>
+      </div>
+    </details>
+    <details>
+      <summary>SOS Renewal</summary>
+      <div>
+        <a href="#sos-renewal">프로젝트 개요</a>
+        <a href="#sr-role">담당 범위</a>
+        <a href="#sr-flow">사용자 흐름</a>
+        <a href="#sr-migration">시스템 아키텍처와 화면 전환</a>
+        <a href="#sr-trouble">트러블슈팅</a>
+        <a href="#sr-limits">한계와 개선</a>
+      </div>
+    </details>
+    <details>
+      <summary>SOS</summary>
+      <div>
+        <a href="#sos">프로젝트 개요</a>
+        <a href="#sos-role">담당 범위</a>
+        <a href="#sos-flow">사용자 흐름</a>
+        <a href="#sos-design">시스템 아키텍처와 상품 검색</a>
+        <a href="#sos-trouble">트러블슈팅</a>
+        <a href="#sos-scope">확장한 개발 범위</a>
+      </div>
+    </details>
+  </nav>
+  <nav aria-label="관련 링크">
+    <a href="resume.pdf" download>이력서 다운로드 ↓</a>
+    <a href="https://github.com/Sjoneon">GitHub ↗</a>
+    <button type="button" aria-controls="project-menu" aria-expanded="false">프로젝트</button>
+  </nav>
+</header>
+<main>
+  <div id="gallery">
+  <section id="profile" aria-label="자기소개">
+    <div>
+      <h1>송재원<span>.</span></h1>
+      <p class="intro">AI 서비스 백엔드 개발자</p>
+      <p>AI가 판단할 일과 서버가 직접 확인할 일을 나눠 설계합니다.</p>
+      <p>Let’s LATS에서는 AI가 놓친 층간 배관을 원도면과 대조해 판독 규칙을 고쳤습니다. HomeCare AI에서는 AI가 수리비를 바꿔 쓰지 않도록 서버에서 근거 ID를 확인하고 제조사 원문을 보여 줬습니다.</p>
+    </div>
+    <div class="contact">
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:spdjdps1649@gmail.com">spdjdps1649@gmail.com</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Sjoneon">github.com/Sjoneon</a></dd></div>
+        <div><dt>포트폴리오</dt><dd><a href="portfolio.html#profile">상세 포트폴리오 13쪽 ↗</a></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="education" class="resume-row schooling">
+    <h2>학력 및 자격증</h2>
+    <dl>
+      <div><dt>서원대학교 컴퓨터공학과</dt><dd>졸업 · 전체 평점 3.66 / 4.5</dd><dd>2020.03 – 2026.02</dd></div>
+      <div><dt>정보처리기사</dt><dd>한국산업인력공단</dd><dd>2026.12 취득</dd></div>
+      <div><dt>중등학교 정교사 2급</dt><dd>정보·컴퓨터</dd><dd>2026.02 취득</dd></div>
+    </dl>
+  </section>
+  <section class="resume-row schooling education">
+    <h2>교육</h2>
+    <dl>
+      <div><dt>LG전자 AX School<br>AI 어플리케이션 개발자 과정</dt><dd>1기 · 960시간<br><strong>우수 수료생</strong> · 수료생 중 3명 선발</dd><dd>2026.07 – 2026.12 수료<br>2026.12.23 선정</dd></div>
+      <div><dt>클라우드 서버 엔지니어 양성 교육</dt><dd>충북인공지능산업협회 · 서버 구축 및 백업·복구</dd><dd>2025.10 – 2025.12 이수</dd></div>
+    </dl>
+  </section>
+    <section class="resume-row schooling">
+      <h2>수상 내역</h2>
+      <dl>
+          <div><dt>최우수상</dt><dd>Let’s LATS · LG전자 AX School 팀 프로젝트</dd><dd>2026.12.23</dd></div>
+          <div><dt>장려상</dt><dd>HomeCare AI · LG전자 AX School 팀 프로젝트</dd><dd>2026.12.23</dd></div>
+      </dl>
+    </section>
+  <section id="skills" class="resume-row">
+    <h2>주요 기술</h2>
+    <dl>
+      <div><dt>언어</dt><dd>Java · Python</dd></div>
+      <div><dt>백엔드</dt><dd>Spring Boot · Spring Data JPA · FastAPI · REST API</dd></div>
+      <div><dt>데이터베이스</dt><dd>PostgreSQL · MySQL</dd></div>
+      <div><dt>인프라</dt><dd>AWS EC2 · S3 · RDS</dd></div>
+      <div><dt>배포 · CI</dt><dd>Docker · Docker Compose · GitHub Actions</dd></div>
+      <div><dt>AI 구현</dt><dd>Spring AI · FastMCP · RAG · LLM 도구 호출</dd></div>
+    </dl>
+  </section>
+  <h2 id="work">프로젝트</h2>
+  <div class="project-list">
+    <div class="column-labels" aria-hidden="true"><b>프로젝트 / 역할</b><b>담당 업무와 결과</b><b>사용 기술</b></div>
+    <a href="#letslats">
+      <div class="project-name">
+        <h3>Let’s LATS</h3>
+        <p>5인 팀 · 팀장<br><strong>담당 범위</strong> 서비스 기획, AI·백엔드 개발, 배포</p>
+      </div>
+      <div class="outcome">
+        <p>설계사는 배관 길이와 높이 차가 설치 기준에 맞는지 확인하려고 LG전자의 시스템에어컨 설계 프로그램인 LATS에 배관을 다시 그렸습니다.</p>
+        <p>저는 배관 길이를 계산하고 설계자가 원도면과 대조한 계통을 <b>LATS에서 열 수 있는 SHD 초안</b>으로 내보내는 기능을 만들었습니다.</p>
+      </div>
+      <p class="stack">Java · Spring Boot · Python · PostgreSQL · AWS EC2 · S3 · Claude API · OpenAI API</p>
+    </a>
+    <a href="#homecare-ai">
+      <div class="project-name">
+        <h3>HomeCare AI</h3>
+        <p>5인 팀 · 팀장<br><strong>담당 범위</strong> 상담 설계, 제조사 자료 검색, 보증 조회 도구 개발</p>
+      </div>
+      <div class="outcome">
+        <p><strong>RAG</strong>로 제조사 자료를 검색하고 AI가 고른 근거 ID를 서버에서 확인해 수리비를 원문 그대로 보여 줬습니다.</p>
+        <p>같은 14문항으로 답변 구성을 평가했습니다. 기준을 통과한 문항은 <b>4개에서 14개</b>로 늘었습니다. 고정 안내로 대신한 답변은 통과 건수에서 제외했습니다.</p>
+      </div>
+      <p class="stack">Java · Spring Boot · Spring AI · FastMCP · RAG · OpenAI API</p>
+    </a>
+    <a href="#daysync">
+      <div class="project-name">
+        <h3>DaySync</h3>
+        <p>일정 관리 · 1인 개발</p>
+      </div>
+      <div class="outcome">
+        <p>일정 메뉴를 열지 않고 채팅 한 문장으로 일정과 알람을 등록하거나 수정하고 삭제할 수 있게 했습니다.</p>
+        <p>Gemini에 연결한 함수 9개 중 일정과 알람을 바꾸는 6개는 서버에서 실행합니다. 바꿀 대상이나 필수 값이 빠지면 저장을 막습니다.</p>
+      </div>
+      <p class="stack">Android · Python · FastAPI · AWS EC2 · Gemini API</p>
+    </a>
+    <a href="#sos-renewal">
+      <div class="project-name">
+        <h3>SOS Renewal</h3>
+        <p>쇼핑몰 개편 · 1인 개발</p>
+      </div>
+      <div class="outcome">
+        <p>React로 화면을 바꿀 때도 로그인과 주문 처리는 유지해야 했습니다. 기존 서비스 메서드 32개를 REST API에서 다시 쓰고 세션 인증을 유지했습니다.</p>
+        <p>구매자와 판매자의 접근 권한을 테스트했습니다. 공개 API 응답에서 재고 수량과 판매자 ID가 빠졌는지도 확인했습니다.</p>
+      </div>
+      <p class="stack">React · Spring Boot · REST API · AWS EC2 · RDS · S3</p>
+    </a>
+    <a href="#sos">
+      <div class="project-name">
+        <h3>SOS</h3>
+        <p>의류 검색 · 1인 개발</p>
+      </div>
+      <div class="outcome">
+        <p>상품명을 몰라도 체형이나 상황에 맞는 옷을 찾을 수 있도록 상품과 키워드를 다대다 관계로 연결했습니다.</p>
+        <p>장바구니에서 주문하면 재고가 줄고 주문 내역에 구매한 상품이 표시됩니다.</p>
+      </div>
+      <p class="stack">Java · Spring Data JPA · MySQL</p>
+    </a>
+  </div>
+  </div>
+  <aside hidden><a href="#work">← 프로젝트 목록</a><nav aria-label="프로젝트 목차"></nav></aside>
+  <article id="letslats" hidden>
+    <p class="role">2026.11 – 12 · LG전자 AX School AI 어플리케이션 개발자 과정 · <strong>5인 팀 / 팀장 · AI 및 백엔드 개발</strong><br>2026.12.23 · 팀 최우수상</p>
+    <h1>Let’s LATS</h1>
+    <p class="intro"><strong>LATS는 LG전자의 시스템에어컨 설계 프로그램입니다.</strong> 설계사는 LATS로 실내기와 실외기를 고르고 배관 굵기와 필요한 냉매량을 계산합니다. 배관 길이와 실내외기 사이의 높이 차가 설치 기준에 맞는지 검사한 뒤 견적에 쓸 장비표를 뽑습니다.</p>
+    <p>설계사무소에서 받은 CAD 도면에는 이미 실내기와 배관이 그려져 있습니다. 그런데 LATS CAD는 도면에 그려진 선을 배관으로 인식하지 못했습니다. 설계사는 장비를 하나씩 다시 배치하고 배관을 그린 뒤 구간별로 길이를 재서 입력해야 했습니다.</p>
+    <p>팀원들이 전화로 인터뷰한 설계자는 길이를 표로 받아도 숫자를 다시 옮겨야 한다며 LATS에서 바로 열리는 파일을 원했습니다. 그래서 <strong>Let’s LATS가 원도면에서 배관 길이를 계산하고 설계자가 원도면과 대조해 확정한 계통만 SHD 파일로 내보내도록 했습니다.</strong></p>
 
-{% include pages/01-profile.html %}
-{% include pages/12-letslats.html %}
-{% include pages/13-letslats-validation.html %}
-{% include pages/02-homecare-overview.html %}
-{% include pages/03-homecare-demo.html %}
-{% include pages/04-homecare-implementation.html %}
-{% include pages/05-homecare-server-validation.html %}
-{% include pages/06-homecare-validation.html %}
-{% include pages/07-daysync-overview.html %}
-{% include pages/08-daysync-server.html %}
-{% include pages/09-daysync-architecture.html %}
-{% include pages/10-sos-renewal.html %}
-{% include pages/11-sos.html %}
+    <p><strong>CAD 도면 21장</strong>으로 시험했습니다. 새 도면 3장에서 놓친 층간 배관을 원도면과 대조해 판독 규칙을 고친 뒤 같은 3장을 다시 읽었습니다. 기존 18장에서는 배관 연결이 달라진 곳이 있는지 확인했습니다.</p>
+    <dl>
+      <div><dt>새 도면 3장 · 첫 판독 → 재시험</dt><dd>15 → 20계통</dd></div>
+      <div><dt>기존 18장 · 유지한 배관 구간</dt><dd>602 / 602</dd></div>
+      <div><dt>LATS 저장 후 재열기</dt><dd>11 / 11계통</dd></div>
+    </dl>
+    <h2 id="lats-role">담당 범위</h2>
+    <p>팀장으로서 설계자가 도면을 등록하고 판독 결과를 확인한 뒤 파일을 받기까지의 작업 순서를 기획했습니다. 팀원들은 현장 인터뷰와 도면 수집, 웹과 앱 개발을 나눠 맡았습니다.</p>
+    <p><strong>도면 분석과 AI</strong><br>Python으로 도면을 읽고 배관 연결과 구간별 길이를 계산했습니다. 도면과 문서에 적힌 값을 대조하는 기능과 Claude API와 OpenAI API를 호출하는 공통 모듈도 개발했습니다.</p>
+    <p><strong>백엔드와 배포</strong><br>Spring Boot로 분석 요청과 검토 결과 저장, 파일 출력 API를 만들었습니다. PostgreSQL 스키마와 작업 큐를 설계하고 확정한 계통을 SHD로 변환하는 기능을 Python으로 구현했습니다. Docker Compose로 배포하고 GitHub Actions에서 Spring Boot 테스트와 Python 워커 테스트(pytest)를 자동으로 실행하도록 했습니다.</p>
+    <h2 id="lats-flow">사용자 흐름</h2>
+    <ol class="user-flow" role="list">
+      <li><strong>도면 등록</strong><br>DWG 또는 DXF 도면과 관련 문서를 올립니다.</li>
+      <li><strong>판독 기준 확인</strong><br>도면 단위와 층을 정하고 레이어 용도를 확인합니다.</li>
+      <li><strong>원도면 대조</strong><br>판독한 길이와 높이 차를 확인하고 근거가 부족한 값은 보류합니다.</li>
+      <li><strong>LATS에서 검증</strong><br>확정한 계통의 SHD 초안을 열어 시스템 검사를 실행합니다.</li>
+    </ol>
+    <figure>
+      <a href="image/LetsLATS/summary.png"><img loading="lazy" src="image/LetsLATS/summary.png" alt="배관 9구간 확정, 필수 누락 0건, 판독 및 계산 길이 67.78m"></a>
+      <figcaption>한 계통의 검토 예시 · 9구간 모두 확정했고 필수 누락은 0건입니다. 견적 할증은 출력값에서 제외합니다.</figcaption>
+    </figure>
+    <h2 id="lats-arch">시스템 아키텍처</h2>
+    <a class="architecture-link" href="image/LetsLATS/architecture.png"><img loading="lazy" src="image/LetsLATS/architecture.png" width="1671" height="941" alt="Let’s LATS 시스템 구성. 웹과 앱에서 Nginx를 거쳐 Spring Boot로 요청을 보냅니다. Python 워커는 PostgreSQL에서 작업을 가져와 AI 모델을 호출하고 SHD 파일을 생성합니다. 원도면과 초안은 S3에 저장합니다."></a>
+    <p><strong>EC2 한 대에 배포한 이유</strong><br>처음에는 RDS와 컨테이너 이미지 저장소도 따로 쓸 계획이었습니다. 팀 구성이 바뀌면서 제가 백엔드 개발과 인프라를 함께 맡았습니다. 시연까지 남은 기간에 관리할 서비스를 줄이려고 EC2 한 대에 Docker Compose로 배포했습니다. 원도면과 SHD 파일은 S3에 저장했습니다.</p>
+    <p><strong>컨테이너를 나눈 이유</strong><br>Python 워커에서 도면 판독 규칙을 고쳐도 설계사가 검토 결과를 저장하는 Spring Boot API는 계속 쓸 수 있어야 했습니다. 그래서 워커와 API를 각각 컨테이너로 띄워 워커만 다시 배포할 수 있게 했습니다. 웹 화면과 Nginx, PostgreSQL도 컨테이너를 나눠 문제가 생긴 서비스의 로그를 따로 확인하고 해당 서비스만 재시작할 수 있게 했습니다.</p>
+    <p>다만 EC2가 멈추면 DB도 같이 멈춥니다. 그래서 하루에 한 번 PostgreSQL을 S3에 백업했습니다. 마지막 백업 이후에 저장한 검토 결과는 유실될 수 있습니다.</p>
+    <p><strong>도면 등록</strong><br>React로 만든 웹 화면을 PC 브라우저와 Flutter 앱의 웹뷰에서 함께 씁니다. Spring Boot가 임시 업로드 주소를 발급하면 원도면은 API 서버를 거치지 않고 Amazon S3로 바로 전송됩니다.</p>
+    <p><strong>배관 분석</strong><br>파일 변환과 AI 호출이 끝날 때까지 화면에서 기다리지 않도록 도면 분석을 API와 분리했습니다. Spring Boot가 PostgreSQL의 작업 큐에 요청을 등록하면 Python 워커가 도면을 읽고 배관 연결과 길이를 계산합니다.</p>
+    <p><strong>검토와 출력</strong><br>AI는 레이어의 용도와 장비 모델 후보를 제안합니다. 설계자가 판독 결과를 검토한 뒤 출력을 요청하면 서버에서 배관 연결과 필수 값을 검사합니다. Python 워커는 검사를 통과한 계통의 SHD 파일을 만들어 S3에 저장합니다.</p>
+    <h2 id="lats-review">배관 길이와 원도면 대조</h2>
+    <p>현장에서 직접 길이를 재야 하는 경우도 있었습니다. 그래서 도면에서 읽은 값과 해당 위치를 함께 보여 주고 설계자가 최종 값을 정하도록 했습니다. 아래 화면에서 설계자는 실외기부터 첫 분기점까지의 길이를 원도면과 대조한 뒤 판독값 30.58m를 그대로 채택했습니다.</p>
+    <figure>
+      <a href="image/LetsLATS/review.png"><img src="image/LetsLATS/review.png" alt="배관 구간을 선택한 뒤 원본 판독값과 채택값 30.58m를 대조하는 화면"></a>
+      <figcaption>도면 검토 · 왼쪽에서 구간을 고르면 오른쪽에 길이와 높이 차가 표시됩니다.</figcaption>
+    </figure>
+    <p>층간 기호가 반복되면 ID만으로 서로 다른 계통을 잘못 이을 수 있습니다. 원도면 14곳에서 배관 양 끝의 계통 번호와 배관 번호를 확인하고 접속점 ID도 대조했습니다. 배관의 연결은 확인했지만 길이와 높이 차를 확정할 근거가 부족한 값 28개는 검토 대상으로 남겼습니다.</p>
+    <p>실제 도면 한 장의 3계통에서 배관 34구간을 기준값과 대조했습니다. <strong>34구간 모두 평면 길이 오차가 5cm 이내</strong>였습니다. 배관을 꺾을 때 쓰는 엘보의 개수도 모든 구간에서 일치했습니다.</p>
+    <figure>
+      <a href="image/LetsLATS/values.png"><img loading="lazy" src="image/LetsLATS/values.png" alt="배관 구간별 가스관과 액관 지름을 확인하고 확정하거나 보류하는 화면"></a>
+      <figcaption>관경 검토 · 구간마다 가스관과 액관 지름을 따로 확인합니다.</figcaption>
+    </figure>
+    <h2 id="lats-dwg">구형 DWG 변환 오류</h2>
+    <p>AutoCAD 2000 형식의 DWG를 올리자 “표시할 AI 후보가 없습니다”라고 떴습니다. AI가 판독할 선과 문자가 제대로 넘어갔는지 보려고 <strong>DWG를 변환한 DXF 파일</strong>부터 열어 봤습니다.</p>
+    <table>
+      <caption>같은 도면을 원본과 변환 형식별로 비교한 결과</caption>
+      <thead><tr><th scope="col">확인 순서</th><th scope="col">확인한 내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">① 변환된 DXF 확인</th><td>2018 형식으로 변환한 파일에 레이어는 52개였지만 선과 문자 등 도면 객체는 <strong>0개</strong>였습니다. AI가 읽을 도면이 비어 있었습니다.</td></tr>
+        <tr><th scope="row">② 원본 DWG 확인</th><td>원본 DWG를 dwgread로 직접 읽으니 객체가 <strong>96,333개</strong> 나왔습니다. 원본을 읽을 때는 있던 객체가 DXF로 저장할 때 빠졌습니다.</td></tr>
+        <tr><th scope="row">③ 출력 형식만 바꿔 재시험</th><td>같은 DWG를 LibreDWG 0.15로 변환했습니다. 2004 이후 형식으로 저장하면 객체가 빠졌고 2000 형식으로 저장하니 <strong>선 58,000개와 한글 문자</strong>가 남았습니다.</td></tr>
+      </tbody>
+    </table>
+    <p>그래서 DWG 헤더가 AC1012·AC1014·AC1015인 도면은 2000 형식의 DXF로 변환하도록 바꿨습니다. 변환한 파일에 객체가 하나도 없으면 AI를 호출하기 전에 변환 오류를 알리도록 했습니다.</p>
+    <p>배포 후 같은 도면에서 <strong>객체 94,703개</strong>를 읽었습니다. 그래도 실내기가 한 대도 연결되지 않아 장비 블록과 레이어 이름을 다시 확인했습니다. 다른 단서가 없을 때 1WAY·2WAY·4WAY·카세트 표기를 실내기 판별에 사용해 <strong>실내기 82대</strong>를 배관에 연결했습니다. 실외기까지의 연결은 설계 담당자가 확인합니다.</p>
+    <h2 id="lats-queue">워커 재시작 후 분석이 멈춘 원인</h2>
+    <p>Python 워커는 도면을 분석하기 전에 작업 상태를 대기 중(<code>QUEUED</code>)에서 실행 중(<code>RUNNING</code>)으로 바꿔 PostgreSQL에 저장했습니다. 분석 도중 워커를 강제 종료해도 DB에는 실행 중으로 남았습니다. 재시작한 워커는 <strong>대기 중인 작업만 조회</strong>했습니다. 실행 중으로 남은 작업을 다시 가져올 조건이 빠져 있었습니다.</p>
+    <p>기존 쿼리에서 <code>FOR UPDATE SKIP LOCKED</code>는 다른 워커가 잠근 행을 건너뜁니다. 잠금이 풀려도 작업 상태는 여전히 실행 중이라 조회 대상에서 빠졌습니다.</p>
+    <p>저는 작업마다 <strong>10분의 점유 기한</strong>을 두고 분석 중인 워커가 기한을 갱신하도록 했습니다. 갱신이 끊겨 기한이 지나면 다른 워커가 새 실행 번호로 작업을 다시 시작합니다. DB에 분석 결과를 저장할 때도 실행 번호가 일치하는지 확인했습니다.</p>
+    <p>로컬 Docker Compose에서 수정 전후 한 번씩 워커를 강제 종료하고 즉시 재시작했습니다. 수정 전에는 673초 동안 재실행이 없었습니다. 수정 후에는 워커 종료 <strong>614초 뒤 두 번째 실행이 검토 대기 단계에 도달</strong>했습니다.</p>
+    <p>그런데 도면 배경 파일은 <strong>실행 번호를 확인하기 전에 같은 경로에 올리고 있었습니다.</strong> 이전 워커가 뒤늦게 파일을 올리면 DB에는 새 분석 결과가 남아도 화면에는 이전 도면 배경이 보일 수 있었습니다. 그래서 배경 파일 이름에도 실행 번호를 붙이고 검토 화면에서는 현재 실행에 해당하는 파일만 불러오도록 했습니다.</p>
+    <h2 id="lats-ai">ReAct 방식으로 배관 연결 후보 검산</h2>
+    <p>도면에서 연결이 끊긴 배관을 찾으려고 Claude API와 OpenAI API의 도구 호출 기능으로 <strong>ReAct 방식의 AI 에이전트</strong>를 구현했습니다. 에이전트가 원도면에서 연결 후보를 조회하면 Python 워커가 그 결과를 다시 모델에 보냅니다. 모델은 결과를 보고 다른 후보를 더 찾을지, 검산 도구를 호출할지 정합니다. 검산을 통과해도 설계사가 직접 선택한 연결만 도면에 반영합니다.</p>
+    <p>원도면에서 연결을 확인한 27곳을 세 번씩 시험했습니다. AI가 연결을 놓친 원인을 찾으려고 평가 코드와 도구 호출 기록을 대조했습니다.</p>
+    <p>도면별 검산 횟수 제한 때문에 전체 81회 중 최대 27회만 검산할 수 있었습니다. 없는 번호를 조회하거나 같은 요청을 반복하는 문제도 있었습니다. 후보를 한꺼번에 검산하고 후보마다 원도면의 근거를 대조하도록 바꿨습니다.</p>
+    <p>기존 추천을 가리고 같은 27곳을 세 번씩 다시 평가했습니다. 목표는 정답률 80%였습니다. OpenAI 모델은 <strong>81회 중 69회 정답(85.2%), 오답 0회, 보류 12회</strong>였습니다. 같은 조건에서 Claude는 81회 중 1회 정답, 80회 보류였고 오답은 없었습니다. 같은 지점을 반복해서 얻은 결과라 새 도면으로 다시 확인했습니다.</p>
+    <p>새 도면 3장에서 실내기 261대를 모두 찾았습니다. 조사 기능을 켜도 꺼도 20계통 중 15계통을 연결했습니다. <strong>AI가 추가로 맞힌 연결이 0건</strong>이라 운영에서는 이 기능을 꺼 뒀습니다. 대신 원도면에서 배관의 양 끝을 대조해 층간 연결 기호를 판독하는 규칙을 고쳤습니다.</p>
+    <p>두 도면에서 층간 기호 14곳을 찾았습니다. 기호 양쪽의 계통 번호와 배관 번호를 확인하고 접속점 ID까지 대조해 놓쳤던 5계통을 연결했습니다. 층간 길이와 높이 차 28개는 근거가 부족해 검토 대상으로 남겼습니다.</p>
+    <p>기존 도면 18장도 다시 읽었습니다. <strong>48계통과 배관 602구간</strong> 모두 수정 전과 같았습니다.</p>
+    <h2 id="lats-download">SHD 다운로드 완료 판정</h2>
+    <p>운영 사이트에서 SHD 파일 15개를 내려받고 파일 해시까지 대조했습니다. 그런데 작업 목록에서 ‘완료’ 탭을 열어 보니 <strong>0건</strong>이었습니다.</p>
+    <table>
+      <caption>다운로드한 파일이 작업 목록에 반영되지 않은 원인</caption>
+      <thead><tr><th scope="col">확인 순서</th><th scope="col">확인한 내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">① 완료 조건 확인</th><td>완료 탭에 작업을 분류하는 코드를 확인했습니다. 파일을 받았는지는 보지 않고 <strong>검토 항목을 모두 확정했는지</strong>만 확인했습니다.</td></tr>
+        <tr><th scope="row">② 목록 응답 대조</th><td>목록 API 응답과 화면에서 쓰는 값을 대조해 보니 완료 판정에 필요한 검토 요약이 빠져 있었습니다. 파일을 다시 받아도 이 조건을 통과할 수 없었습니다.</td></tr>
+        <tr><th scope="row">③ 완료 기준 변경</th><td>목록 API에 계통별 다운로드 현황을 넣었습니다. 장비가 없는 배관 조각은 빼고 미연결 계통이 없으면서 대상 계통의 최신 SHD를 모두 받은 작업만 완료로 표시했습니다.</td></tr>
+        <tr><th scope="row">④ 배포 후 재시험</th><td>세 작업에서 파일 15개를 받고 한 번 더 내려받았습니다. 두 작업은 각각 <strong>4계통을 모두 받아 완료</strong>로 표시됐습니다. 나머지 작업은 <strong>8계통 중 7개</strong>만 받아 ‘확인 필요’로 남았습니다.</td></tr>
+      </tbody>
+    </table>
+    <p>한 계통만 수정해도 도면 전체를 다시 받아야 하는 문제도 있었습니다. 그래서 계통별 검토 버전과 내려받은 파일의 SHA-256을 대조해 수정한 계통만 다시 받도록 했습니다.</p>
+    <h2 id="lats-checks">LATS 파일 호환성 검증</h2>
+    <p>기존 도면 18장에서 찾은 48계통 중 필수 값이 확정된 11계통만 SHD 초안으로 만들었습니다. 나머지 37계통은 필수 값이 빠졌거나 원도면에 상충하는 정보가 있어 출력을 보류했습니다.</p>
+    <figure class="shd-output">
+      <a href="image/LetsLATS/exports.png"><img loading="lazy" src="image/LetsLATS/exports.png" alt="출력 대상 계통과 검토 버전, SHD 파일 생성 가능 상태를 보여주는 화면"></a>
+      <figcaption>파일 생성 전 · 선택한 계통과 검토 버전, 필수 값 확정 여부를 확인합니다.</figcaption>
+    </figure>
+    <p>북미판 LATS HVAC에 11개 초안을 가져와 시스템 검사를 실행하고 저장한 뒤 다시 열었습니다. <strong>11계통 모두 다시 열렸고 실내외기 모델 105개와 배관 길이 177개가 일치</strong>했습니다. 배관 길이 허용 오차는 0.01m였습니다.</p>
+    <p>1계통에서 용량 주의가 떴습니다. 원본과 LATS에서 다시 내보낸 파일을 비교하니 <strong>실내기 94대 모두 정격전력과 전류가 0으로 바뀌었습니다.</strong> 초안에는 두 값이 들어 있었고 LATS로 가져올 때 사라졌습니다. 지역 코드를 맞추고 검사 자료를 다시 입력해도 복원되지 않았습니다.</p>
+    <h3>실내기 속성 창에서 ‘확인’과 ‘취소’를 비교한 결과</h3>
+    <p>두 계통의 파일을 복사해 실내기 7대로 시험했습니다. 속성 창에서 ‘취소’를 누른 사본은 7대 모두 0으로 남았습니다. 각 실내기의 속성 창에서 ‘확인’을 누르고 다시 검사하자 <strong>7대 모두 원래 정격값으로 돌아왔습니다.</strong> 그중 4대는 저장한 HVC 파일을 다시 열어도 값이 유지됐습니다.</p>
+    <p>LATS 내부에서 어떤 순서로 값이 초기화되는지는 확인하지 못했습니다. 나머지 87대의 복원과 11계통의 최종 설계 적합성은 검증 과제로 남겼습니다.</p>
+    <h2 id="lats-cost">도면 한 장당 AI 호출 비용</h2>
+    <p>도면을 처음 읽을 때와 레이어 역할을 확정한 뒤 다시 읽을 때 쓴 토큰을 합산했습니다. C 도면은 지원하지 않는 장비 모델이어서 호출 비용은 들었지만 초안은 나오지 않았습니다.</p>
+    <table>
+      <caption>도면 3장 · AI 조사 기능 끔 · 2026.12.22 단가</caption>
+      <thead><tr><th scope="col">도면</th><th scope="col">호출</th><th scope="col">모델 비용</th><th scope="col">SHD 초안</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A</th><td>5회</td><td>$0.005144</td><td>4/4 생성</td></tr>
+        <tr><th scope="row">B</th><td>2회</td><td>$0.003608</td><td>7/8 생성</td></tr>
+        <tr><th scope="row">C</th><td>3회</td><td>$0.004829</td><td>0/19 · 모델 미지원</td></tr>
+      </tbody>
+    </table>
+    <p>3장에 쓴 모델 비용은 총 0.01358달러였습니다. A 도면 한 장은 4계통 모두 초안을 만들었습니다. <strong>5회 호출에 약 7.20원</strong>이 들었습니다. 달러당 1,400원으로 환산했고 서버 비용과 사람의 검토 시간은 제외했습니다.</p>
+    <h2 id="lats-feedback">프로젝트 피드백</h2>
+    <h3>오래된 건물의 종이 도면과 이미지 파일</h3>
+    <p><strong>I사(가칭) 김 팀장님</strong>은 오래된 건물에 종이 도면이나 스캔한 이미지만 남아 있으면 어떻게 처리할지 물어보셨습니다. 저희는 나라장터 등에서 받은 DWG와 DXF 파일을 기준으로 개발했기에 AutoCAD 2000 형식으로 저장한 DWG도 읽을 수 있지만 종이 도면이나 스캔 이미지는 지원하지 않는다고 답했습니다. 스캔 이미지에는 배관을 추적할 CAD 객체 정보가 없기 때문입니다.</p>
+    <h3>인증점 인터뷰와 배관 연결 검산</h3>
+    <p><strong>LG전자 이 책임님</strong>이 어떤 업체를 인터뷰했는지 물어보셨습니다. LG전자 홈페이지에 있는 인증점 목록을 보고 팀원들이 지역을 나눠 각 인증점에 전화했다고 답했습니다.</p>
+    <p>이어서 사내에서도 복잡한 PCB 도면마다 표기 방식이 달라 어려움을 겪는다고 말씀하셨습니다. 저희가 AI로 배관 연결을 찾고 검산 로직으로 확인하는 걸 보고 놀라셨다며 우리 LG 직원들을 보는 것 같다고 하셨습니다.</p>
+    <h3>신입 설계자가 도면을 읽고 LATS에 설계를 옮기는 과정</h3>
+    <p><strong>J대학 의생명 연구원(가칭) 임 교수님</strong>은 도면과 문서를 읽고 LATS에 설계를 옮길 때 숙련자의 경험에 의존하는 부분이 많아 암묵지에 가깝다고 하셨습니다. 이런 부분을 Let’s LATS로 보완할 수 있다면 신입이나 설계 경험이 적은 분들에게 큰 도움이 될 것 같다고 하셨습니다.</p>
+    <a href="https://letslats.lat/">Let’s LATS 서비스 열기 ↗</a>
+    <a href="#work">↑ 프로젝트 목록으로</a>
+  </article>
+  <article id="homecare-ai" hidden>
+    <p class="role">2026.10.01 - 10.18 · LG전자 AX School AI 어플리케이션 개발자 과정 · <strong>5인 팀 / 팀장</strong><br>2026.12.23 · 팀 장려상</p>
+    <h1>HomeCare AI</h1>
+    <p class="intro">가전제품 수리를 맡기기 전에 증상별 자가점검 방법과 보증기간, 참고 수리비를 확인하는 상담 서비스입니다. AI가 수리비를 임의로 바꿀 위험이 있어 근거 ID만 고르게 했습니다. 서버가 ID를 확인한 뒤 제조사 원문을 그대로 보여 줍니다.</p>
+    <dl>
+      <div><dt>제조사 자료</dt><dd>1,542건</dd></div>
+      <div><dt>읽기 전용 MCP 도구</dt><dd>9개</dd></div>
+      <div><dt>답변 구성 평가 통과</dt><dd><strong class="result">4/14 → 14/14</strong></dd></div>
+    </dl>
+    <h2 id="hc-role">담당 범위</h2>
+    <p>5인 팀의 팀장으로 기능 명세와 시퀀스 다이어그램, ERD를 작성하고 팀원의 코드를 리뷰했습니다. 제조사 자료 1,542건을 제품별로 검색할 수 있도록 정리하고 보증 조회 도구를 개발했습니다. Spring AI와 FastMCP를 연결해 한 상담에서 자가점검을 마치고 공식 A/S 접수처까지 확인할 수 있게 했습니다.</p>
+    <p>필수 근거가 빠지거나 중복됐는지 검사했습니다. 같은 14문항으로 답변 구성을 평가해 보니 기준을 통과한 문항이 <strong class="result">4개에서 14개</strong>로 늘었습니다. 고정 안내로 대신한 답변은 통과 건수에서 제외했습니다.</p>
+    <h2 id="hc-arch">시스템 아키텍처</h2>
+    <img loading="lazy" src="image/HomeCare/homecare_architecture.png" alt="HomeCare AI 화면과 서버, 상담 도구의 연결 구조">
+    <h2 id="homecare-demo">제품 등록부터 공식 A/S 안내까지</h2>
+    <p>냉장고의 증상을 입력하고 자가점검 질문에 답하는 과정을 여섯 화면으로 담았습니다. 보증기간과 참고 수리비를 확인한 뒤 공식 A/S 접수처로 이동할 수 있습니다.</p>
+    <div class="screens">
+      <figure><img loading="lazy" src="image/HomeCare/homecare_demo_01.jpg" alt="모델명과 구매일 입력"><figcaption>01. 제품 등록 품목, 모델명, 구매일을 등록</figcaption></figure>
+      <figure><img loading="lazy" src="image/HomeCare/homecare_demo_02.jpg" alt="상담할 제품 선택"><figcaption>02. 제품 선택과 증상 입력 상담할 품목을 선택하고 증상을 설명</figcaption></figure>
+      <figure><img loading="lazy" src="image/HomeCare/homecare_demo_03.jpg" alt="제조사 자료에 따른 점검 항목"><figcaption>03. 자가점검 카드 제조사 근거를 바탕으로 확인 항목 제시</figcaption></figure>
+      <figure><img loading="lazy" src="image/HomeCare/homecare_demo_04.jpg" alt="관찰한 결과 선택"><figcaption>04. 추가 질문 관찰 결과를 선택해 원인 범위를 축소</figcaption></figure>
+      <figure><img loading="lazy" src="image/HomeCare/homecare_demo_05.jpg" alt="구매일 기준 보증과 비용 범위"><figcaption>05. 보증/참고 수리비 구매일 기준 보증과 비용 범위를 안내</figcaption></figure>
+      <figure><img loading="lazy" src="image/HomeCare/homecare_demo_06.jpg" alt="공식 서비스센터 연결"><figcaption>06. 공식 A/S 연결 접수, 센터, 상담 경로와 요약을 제공</figcaption></figure>
+    </div>
+    <h2 id="homecare-implementation">제조사 자료 1,542건을 검색해 답하는 RAG 상담</h2>
+    <p>같은 증상이라도 제품 모델에 따라 점검 방법이 달랐습니다. 그래서 <strong>검색 증강 생성(RAG)</strong> 방식으로 상담을 구현했습니다. 품목과 모델에 맞는 제조사 자료를 추린 뒤 증상과 관련된 내용을 찾아 LLM에 전달했습니다. 모델이 답변에 쓸 근거 ID를 고르면 서버가 검색 결과에 있는 ID인지 확인하고 수리비와 점검 방법은 원문 그대로 보여 줬습니다.</p>
+    <h2 id="hc-mcp">상담 AI 에이전트와 조회 도구 9개</h2>
+    <p>일반 문의에서는 Spring AI로 만든 상담 에이전트가 질문에 맞는 도구를 고릅니다. 예를 들어 보증기간을 물어보면 FastMCP에 등록한 보증 조회 도구를 호출하고 조회 결과를 바탕으로 답합니다.</p>
+    <p>수리비나 접수 방법을 묻거나 등록한 제품의 증상을 입력하면 서버가 직접 도구를 호출합니다. 상담 단계는 Spring Boot에서 관리하고 답변 카드의 단계와 버전이 현재 기록과 일치할 때만 다음 단계로 넘어가도록 했습니다.</p>
+    <h2 id="homecare-server-validation">이전 카드에 답하면 상담이 끝나는 오류</h2>
+    <p>테스트에서 자가점검을 2단계까지 진행한 뒤 첫 화면의 1단계 카드에서 ‘해결됐어요’를 눌러 봤습니다. 이미 지난 단계의 답변인데도 상담이 끝났습니다. 서버가 제품 소유자를 확인하고 답변 카드의 단계와 버전을 현재 기록과 대조하도록 고쳤습니다. 이전 단계의 답변과 중복 제출은 <strong>상담 기록을 바꾸지 않고 거절합니다.</strong> 이때 서버는 HTTP 409를 반환합니다. 정상적으로 제출한 상담은 수정 전과 같은 상태로 끝났습니다.</p>
+    <div class="screens">
+      <figure><img loading="lazy" src="image/HomeCare/homecare_verify_state_before_step2.png" alt="이전 카드 제출 후 종료된 상담"><figcaption>이전 1/5단계 응답으로 상담 종료 · 저장 메시지 6 → 8건</figcaption></figure>
+      <figure><img loading="lazy" src="image/HomeCare/homecare_verify_state_after_step2.png" alt="이전 카드 제출을 거부한 결과"><figcaption>409로 거부, 상담 상태 유지 · 저장 메시지 6 → 6건</figcaption></figure>
+    </div>
+    <h2 id="hc-metrics">답변 구성과 서버 요청 수</h2>
+    <p>2026.10.14 - 10.15 개발 평가 / 2026.10.30 최적화 검수 기록 기준</p>
+    <ul><li>문서 재임베딩 요청 <strong class="result">25 → 0회</strong></li><li>답변 구성 평가 <strong class="result">4/14 → 14/14</strong></li><li>자가점검 단계 제출(동일 5단계 예시) <strong class="result">5회 → 1회</strong></li></ul>
+    <p>제조사 자료 1,542건과 모델 설정을 그대로 두고 캐시가 유효한 상태에서 서버를 재시작했습니다. 문서 임베딩 요청만 집계하고 질문 임베딩은 제외했습니다. 자가점검에서는 단계별 제출만 셌습니다. 첫 카드 수신과 최종 결과 이후의 별도 상담은 제외했습니다.</p>
+    <h2 id="hc-trouble">제조사 원문을 보여 주는 조건</h2>
+    <p>AI가 수리비나 점검 방법을 바꿔 쓰면 사용자가 잘못된 정보로 수리 여부를 결정할 수 있었습니다.</p>
+    <p>필수 자료가 빠지거나 같은 ID가 반복되면 정해 둔 안내문을 보여 줬습니다. 필요한 근거가 모두 있을 때만 제조사 원문을 불러왔습니다.</p>
+    <p>같은 14문항으로 답변 구성을 평가했습니다. 기준을 통과한 문항은 <strong class="result">4개에서 14개</strong>로 늘었습니다. 제조사 자료 8문항과 보증 4문항, 비용 2문항으로 구성한 개발용 평가입니다.</p>
+    <p><strong>통과 기준</strong><br>서버가 정한 필수 안내가 원문 그대로 들어가야 합니다. 자료가 있으면 근거를 인용하고 없으면 자료가 부족하다고 밝혀야 합니다. 문항별로 필수 문구가 빠지거나 금지 문구가 들어간 답변은 탈락입니다. AI가 답변을 만들지 못해 서버가 미리 정한 안내문을 보낸 경우도 통과로 세지 않았습니다.</p>
+    <h3>자가점검 5단계에서 결과 한 번만 제출</h3>
+    <p>다음 단계로 넘어갈 때마다 채팅과 상담 이력을 다시 조회했습니다. 빠르게 답하면 요청 한도에 걸릴 수 있었습니다.</p>
+    <p>React에서 중간 답변을 모아 마지막에 한 번만 보냈습니다. 제품 소유자와 단계, 상태 버전은 서버에서 검사합니다.</p>
+    <p>같은 5단계를 진행할 때 제출 요청이 <strong class="result">5회에서 1회</strong>로 줄었습니다. 최종 상담 상태는 수정 전과 같았습니다. 이전 단계의 답변과 중복 제출은 HTTP 409로 거절했습니다.</p>
+    <p>화면을 새로 고친 뒤 중간 답변을 복원하는 기능은 아직 보완해야 합니다.</p>
+    <h2 id="hc-limits">남은 과제</h2>
+    <p>새 질문에도 답변이 적절한지 확인하고 안내한 수리비 범위를 실제 수리 사례와 비교할 계획입니다. 운영 중에는 응답이 늦거나 실패하는 빈도와 사용자가 상담을 끝까지 마치는지도 확인하려고 합니다.</p>
+    <a href="#work">↑ 프로젝트 목록으로</a>
+  </article>
+  <article id="daysync" hidden>
+    <p class="role">2025.03 - 11 · 캡스톤 프로젝트 · <strong>1인 개발</strong></p>
+    <h1>DaySync</h1>
+    <p class="intro">약속이 있는 날에는 일정을 확인하고 날씨와 이동 경로를 보려고 앱을 여러 번 바꿔야 했습니다. 그래서 일정을 보면서 날씨와 경로를 확인하고 채팅 한 문장으로 일정과 알람을 바꿀 수 있는 앱을 만들었습니다.</p>
+    <h2 id="ds-role">담당 범위</h2>
+    <p>Android 앱과 Python 기반 FastAPI 서버를 혼자 개발했습니다. 일정과 알람을 처리하는 REST API를 AWS EC2에 배포했습니다. 일정을 수정하기 전에 서버에서 어떤 일정을 바꿀지 확인하도록 했습니다. 앱에서 날씨를 불러오지 못하면 다시 요청하도록 했습니다.</p>
+    <h2 id="ds-features">일정과 알람 관리, 경로와 날씨 조회</h2>
+    <p>채팅에 한 문장을 쓰면 Gemini가 요청에 맞는 함수를 고릅니다. 일정이나 알람을 등록하고 수정하거나 삭제할 때마다 메뉴를 찾아갈 필요가 없습니다.</p>
+    <p>지도, 교통, 날씨 API를 Android 앱에 연결했습니다. 일정을 보다가 다른 앱으로 옮겨 가지 않고도 이동 경로와 날씨를 확인할 수 있습니다.</p>
+    <div class="mobile-shots">
+      <img src="image/DaySync/daysync_chat.jpg" alt="AI 채팅">
+      <img src="image/DaySync/daysync_schedule.jpg" alt="일정 관리">
+      <img src="image/DaySync/daysync_route.jpg" alt="버스 경로">
+      <img src="image/DaySync/daysync_weather.jpg" alt="날씨 정보">
+    </div>
+    <h2 id="ds-flow">채팅으로 일정을 바꾸는 순서</h2>
+    <p>채팅으로 일정을 바꾸면 FastAPI가 메시지를 Gemini에 전달합니다. Gemini가 함수를 고르면 서버가 요청을 검사한 뒤 MySQL에 변경 내용을 저장합니다. Gemini가 처리 결과를 받아 답변을 만들면 앱에서 보여 줍니다.</p>
+    <h3>Gemini에 선언한 함수 9개</h3>
+    <p>Gemini에 함수 9개를 등록했습니다. 서버는 일정과 알람을 바꾸는 함수 6개와 사용자 일정을 조회하는 함수 1개를 실행합니다. 나머지 2개는 앱에 실행을 넘깁니다.</p>
+
+    <h2 id="ds-checks">실행 전 확인</h2>
+    <p>앱에서 받은 <code>user_uuid</code>로 조회할 일정을 제한했습니다. 필수 값이 빠졌거나 변경할 일정을 찾지 못하면 저장을 멈추고 Gemini에 오류를 돌려줍니다. 사용자는 채팅에서 이유를 확인합니다. 앱에서 받은 식별자를 그대로 신뢰하는 점은 보완해야 합니다.</p>
+    <h2 id="ds-data">대화와 일정 저장 구조</h2>
+    <p>대화 세션과 메시지, 일정과 알람을 사용자별로 저장합니다. 사용자를 삭제하면 연결된 데이터도 지웁니다. 30일 동안 쓰지 않은 세션은 정리합니다. 같은 경로를 24시간 안에 다시 검색할 때 두 좌표의 차이가 약 100m 이내이면 이전 결과를 재사용합니다.</p>
+    <h2 id="daysync-architecture">시스템 아키텍처</h2>
+    <p>Android 앱은 채팅 메시지를 FastAPI로 보냅니다. Gemini가 고른 일정 변경 함수는 서버에서 입력값과 대상 일정을 확인한 뒤 실행합니다. 대화와 일정은 MySQL에 저장하고 지도와 교통, 날씨는 앱에서 직접 조회합니다.</p>
+    <p>아키텍처 문서 4종과 시퀀스 다이어그램 5종으로 요청 순서와 데이터 처리 위치를 정리했습니다.</p>
+    <img loading="lazy" src="image/DaySync/daysync_architecture.png" alt="Android 앱과 FastAPI, MySQL 및 외부 서비스의 연결 구조">
+    <h2 id="ds-trouble">날씨 API 재시도 횟수와 대기 시간</h2>
+    <p>날씨 API가 계속 실패하면 불필요한 요청이 쌓이고 사용자가 오래 기다릴 수 있었습니다.</p>
+    <p>기상청 API 호출에 실패하면 Retrofit으로 2초 간격을 두고 <strong>최대 3회</strong> 다시 요청했습니다.</p>
+    <p>마지막 시도까지 실패하면 오류를 알립니다. 화면을 닫으면 예약해 둔 재시도를 취소합니다.</p>
+    <h2 id="ds-lessons">앱과 서버의 역할</h2>
+    <p>기능별로 요청과 응답 순서를 그렸습니다. 구현에 앞서 앱과 서버에서 각각 어떤 데이터를 읽고 쓸지 정했습니다.</p>
+    <p>날씨를 화면에서 직접 조회하므로 사용자가 화면을 닫는 순간을 재시도 취소 기준으로 정했습니다. 실패 횟수만 제한하면 화면을 떠난 뒤에도 요청이 나갈 수 있기 때문입니다.</p>
+    <h2 id="ds-limits">남은 개선 과제</h2>
+    <ul><li>앱이 보낸 user_uuid를 그대로 사용하므로 JWT로 사용자를 인증할 계획입니다.</li><li>정류장을 찾는 API를 순서대로 10번 호출해 경로 탐색에 40~50초가 걸립니다. 서버에서 병렬로 처리하고 결과를 공유하는 방안을 검토하고 있습니다.</li><li>대중교통 환승 경로를 추가할 계획입니다.</li></ul>
+    <a href="#work">↑ 프로젝트 목록으로</a>
+  </article>
+  <article id="sos-renewal" hidden>
+    <p class="role">2026.05 1차 마감 · 1인 개발 · <strong>설계 / 구현 / 배포 / 운영 점검</strong></p>
+    <h1>SOS Renewal</h1>
+    <p class="intro">기존 SOS 쇼핑몰에서는 한 컨트롤러가 화면과 API 요청을 함께 처리했습니다. 로그인과 주문 처리 코드를 유지하면서 화면을 바꿀 수 있도록 화면은 React로 옮기고 서버는 REST API만 제공하도록 분리했습니다.</p>
+    <h2 id="sr-role">담당 범위</h2>
+    <p>React로 상품 검색과 장바구니, 주문 화면을 다시 만들고 Spring Boot로 REST API를 개발했습니다. 배포와 운영 점검도 혼자 맡았습니다.</p>
+    <h2 id="sr-flow">사용자 흐름</h2>
+    <p>구매자는 상품을 검색하고 장바구니에 담은 뒤 주문합니다. 판매자는 관리 화면에서 상품과 주문을 확인하고 배송 상태를 변경합니다.</p>
+    <img src="image/SOSRenewal/sos_renewal_main.png" alt="개편한 상품 목록과 검색 및 정렬 화면">
+    <h2 id="sr-migration">시스템 아키텍처와 화면 전환</h2>
+    <p>React에서 상품과 주문을 요청할 수 있도록 Spring Boot에 /api/v1을 만들었습니다. 기존 <strong>서비스 메서드 32개</strong>와 사용자·판매자 세션을 재사용했습니다. 전환 후 인증과 권한을 테스트했습니다. 데이터는 RDS에 저장하고 이미지는 S3에 보관합니다.</p>
+    <img loading="lazy" src="image/SOSRenewal/sos_renewal_seller_dashboard.png" alt="판매자 상품 관리 대시보드">
+    <h2 id="sr-trouble">재고 수량과 판매자 ID를 응답에서 뺀 이유</h2>
+    <p>화면에서 숨겨도 브라우저 개발자 도구를 열면 API 응답을 볼 수 있습니다. 공개 응답에서 <strong>재고 수량과 판매자 ID</strong>를 빼고 직렬화 테스트로 두 값이 빠졌는지 확인했습니다. 서버와 저장소는 EC2, RDS, S3에 나눠 배포했습니다.</p>
+    <h2 id="sr-limits">현재 한계와 개선 방향</h2>
+    <p>지금은 주문과 배송 상태를 버튼으로 직접 바꿉니다. 택배사 송장을 연동하고 주문이나 결제 중 오류가 나도 상태가 맞는지 확인할 계획입니다. 로그인 보안은 이메일 인증과 비밀번호 재설정부터 보완하고 CI/CD와 모니터링도 개선할 예정입니다.</p>
+    <a href="#sos">개편 전 SOS 보기 →</a>
+    <a href="#work">↑ 프로젝트 목록으로</a>
+  </article>
+  <article id="sos" hidden>
+    <p class="role">2024.03 - 06 / 09 - 11 · <strong>개인 프로젝트</strong> · Style of Simplicity</p>
+    <h1>SOS</h1>
+    <p class="intro">상품명을 모르면 검색해도 원하는 옷을 찾기 어렵습니다. 그래서 체형이나 상황에 맞는 <strong>스타일 키워드</strong>를 고르면 옷을 찾을 수 있는 쇼핑몰을 만들었습니다.</p>
+    <h2 id="sos-role">담당 범위</h2>
+    <p>개인 프로젝트로 회원과 판매자의 권한을 나누고 상품 검색, 장바구니 주문, 주문 내역 조회까지 구현했습니다. Spring Boot와 Thymeleaf로 화면과 서버를 만들고 JPA로 상품과 주문을 저장했습니다.</p>
+    <h2 id="sos-flow">사용자 흐름</h2>
+    <p>판매자는 상품에 키워드를 붙여 등록합니다. 구매자는 체형이나 상황을 고르고 검색 결과에서 옷을 장바구니에 담습니다. 주문을 마치면 주문 내역에서 구매한 옷을 볼 수 있습니다.</p>
+    <img src="image/SOS/sos_main.png" alt="체형과 스타일 키워드로 상품을 찾는 화면">
+    <h2 id="sos-design">시스템 아키텍처와 상품 검색</h2>
+    <p>사용자가 키워드를 선택하면 Controller가 검색 요청을 받아 Service에 전달합니다. Service는 Repository를 통해 MySQL에서 조건에 맞는 상품을 찾습니다. 검색 결과는 Thymeleaf로 만든 화면에 표시합니다.</p>
+    <img loading="lazy" src="image/SOS/sos_admin_keywords.png" alt="관리자의 상품 키워드 설정 화면">
+    <h2 id="sos-trouble">DB 연결 오류로 멈춘 상품 조회와 주문</h2>
+    <p>DB에 연결할 수 없어 상품을 조회하거나 주문하는 과정을 시험하기 어려웠습니다.</p>
+    <p>의존성 호환 문제를 의심해 pom.xml에서 MySQL Connector 버전을 점검하고 DB 연결 설정을 수정했습니다.</p>
+    <h2 id="sos-scope">다음 프로젝트에서 바꾼 개발 순서</h2>
+    <p>DB 연결을 복구한 뒤 상품을 조회하고 주문까지 실행했습니다. 다음 프로젝트인 DaySync에서는 먼저 API 명세와 ERD를 작성했습니다. 시퀀스 다이어그램에 요청 순서를 그려 앱과 서버가 맡을 일을 나눈 뒤 구현했습니다.</p>
+    <a href="#sos-renewal">SOS Renewal에서 바뀐 점 보기 →</a>
+    <a href="#work">↑ 프로젝트 목록으로</a>
+  </article>
 </main>
-
-<script src="js/page-zoom.js"></script>
-<script src="js/mcp-flow.js"></script>
-<script src="js/toc.js"></script>
-</body>
+<script src="js/project-nav.js"></script>
 </html>
