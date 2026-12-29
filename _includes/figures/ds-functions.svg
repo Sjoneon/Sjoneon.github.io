@@ -1,4 +1,4 @@
-<svg class="ds-fig" viewBox="0 0 680 140" role="img" aria-label="Gemini에 선언한 함수 9개: 서버가 DB에 반영하는 쓰기 함수 6개, 요청한 사용자의 일정만 조회하는 함수 1개, 앱이 실행하도록 넘기는 함수 2개">
+<svg class="ds-fig" viewBox="0 0 680 140" role="img" aria-label="Gemini에 선언한 함수 9개">
 <rect x="1" y="1" width="310" height="138" rx="3.5" fill="#F4F7F9" stroke="#BFCED9" stroke-width="0.8"/>
 <text x="15" y="22" font-size="10.5" fill="#1F78A8" font-weight="700">쓰기 함수</text>
 <text x="15" y="52" font-size="22" fill="#27374D" font-weight="700">6개</text>

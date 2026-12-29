@@ -1,6 +1,6 @@
-<!-- ═══════════════════════════ 09 / 11 · DaySync · ARCHITECTURE ═══════════════════════════ -->
-<article class="page" id="daysync-architecture" aria-label="9페이지 · DaySync 아키텍처">
-    <header class="run-head" aria-hidden="true" style="--head-mr:10.8pt"><span>SONG JAEWON / DEVELOPER PORTFOLIO</span><span>02 / ARCHITECTURE</span></header>
+<!-- ═══════════════════════════ 11 / 13 · DaySync · ARCHITECTURE ═══════════════════════════ -->
+<article class="page" id="daysync-architecture" aria-label="11페이지 · DaySync 아키텍처">
+    <header class="run-head" aria-hidden="true" style="--head-mr:10.8pt"><span>SONG JAEWON / DEVELOPER PORTFOLIO</span><span>03 / ARCHITECTURE</span></header>
 
     <p class="kicker">PERSONAL PROJECT</p>
     <h2 class="ptitle">DaySync</h2>
@@ -13,11 +13,11 @@
     </figure>
     <p class="links" style="margin-top:6.3pt"><a href="https://github.com/Sjoneon/DaySync/tree/main/docs/architecture" target="_blank" rel="noopener noreferrer">아키텍처 문서 4종</a><span class="sep" style="margin:0 8.3pt">/</span><a href="https://github.com/Sjoneon/DaySync/tree/main/docs/diagrams" target="_blank" rel="noopener noreferrer">시퀀스 다이어그램 5종</a></p>
 
-    <h3 id="ds-trouble" class="sh" style="margin-top:11.9pt">장애 대응 · Retrofit으로 날씨 API 재시도 구현</h3>
+    <h3 id="ds-trouble" class="sh" style="margin-top:11.9pt">날씨 API 재시도 횟수와 대기 시간</h3>
     <div class="boxed retry" style="margin-top:5.75pt">
-        <p><b>문제</b> : 날씨 API 오류가 지속되면 불필요한 요청과 사용자 대기가 늘어날 수 있기에 재시도 횟수와 대기 시간을 제한</p>
-        <p><b>판단/구현</b> : 기상청 API 호출 실패 시 2초 간격으로 최대 3회 재시도하도록 했습니다.</p>
-        <p><b>구현 결과</b> : 반복 실패는 오류로 안내하고 화면 종료 시 예약된 재시도를 취소하도록 구성했습니다.</p>
+        <p><b>문제</b> 날씨 API가 계속 실패하면 불필요한 요청이 쌓이고 사용자가 오래 기다릴 수 있었습니다.</p>
+        <p><b>수정</b> 기상청 API 호출에 실패하면 Retrofit으로 2초 간격을 두고 최대 3회 재시도했습니다.</p>
+        <p><b>결과</b> 마지막 시도까지 실패하면 오류를 알립니다. 화면을 닫으면 예약해 둔 재시도를 취소합니다.</p>
     </div>
 
     <div class="flow3" style="margin-top:9.4pt;--node-pt:9.1pt">
@@ -28,15 +28,15 @@
         <div class="node"><strong>재시도/오류 안내</strong><span>2초 간격, 최대 3회 재시도</span></div>
     </div>
 
-    <h3 id="ds-lessons" class="sh" style="margin-top:8.35pt">설계와 운영에서 배운 점</h3>
+    <h3 id="ds-lessons" class="sh" style="margin-top:8.35pt">앱과 서버의 역할</h3>
     <div class="duo" style="margin-top:5.45pt">
         <div style="height:79.5pt;padding-top:8.7pt">
-            <h4>기능별 요청 흐름을 먼저 정리</h4>
-            <p style="margin-top:5.85pt">아키텍처와 시퀀스 문서를 먼저 작성하고 데이터가<br>처리되는 위치와 요청 순서를 확인하며 앱과 서버를<br>구현했습니다.</p>
+            <h4>요청 순서와 데이터 처리 위치</h4>
+            <p style="margin-top:5.85pt">요청 순서를 시퀀스 다이어그램에 그렸습니다.<br>앱에서 처리할 일과 서버에서 데이터를 읽고 쓰는<br>시점을 정한 뒤 구현했습니다.</p>
         </div>
         <div style="height:79.5pt;padding-top:8.7pt">
-            <h4>외부 의존성의 실패까지 고려</h4>
-            <p style="margin-top:5.85pt">외부 API는 정상 응답뿐 아니라 실패와 재시도도<br>고려해야 했습니다. 반복 횟수와 대기 시간을<br>제한하고 화면 종료 후의 요청도 정리했습니다.</p>
+            <h4>화면을 닫은 뒤의 재시도</h4>
+            <p style="margin-top:5.85pt">재시도 횟수만 제한하면 화면을 닫은 뒤에도<br>요청이 남습니다. 날씨 화면을 닫을 때<br>예약한 호출도 취소했습니다.</p>
         </div>
     </div>
 
@@ -44,11 +44,11 @@
     <table class="tbl" style="margin-top:5.05pt">
         <colgroup><col style="width:141.7pt"><col></colgroup>
         <tbody>
-            <tr><th scope="row">인증/데이터 분리</th><td>앱이 보낸 user_uuid를 그대로 쓰는 구조를 JWT 인증으로 교체</td></tr>
-            <tr><th scope="row">경로 응답 속도</th><td>40~50초 걸리는 탐색: 정류장 검색 10회 순차 호출을 서버 병렬 처리와 공유 캐시로 개선</td></tr>
-            <tr><th scope="row">교통 기능 확장</th><td>환승 경로 지원으로 대중교통 이용 흐름 개선</td></tr>
+            <tr><th scope="row">인증/데이터 분리</th><td>앱이 보낸 user_uuid 대신 JWT로 사용자 확인 예정</td></tr>
+            <tr><th scope="row">경로 응답 속도</th><td>정류장 검색을 10번 순서대로 실행해 40~50초 소요. 병렬 처리와 공유 캐시 검토</td></tr>
+            <tr><th scope="row">환승 경로</th><td>여러 교통수단을 갈아타는 경로도 검색할 수 있도록 확장할 계획</td></tr>
         </tbody>
     </table>
 
-    <footer class="run-foot" aria-hidden="true"><span>송재원 · AI Service Backend</span><span>09 / 11</span></footer>
+    <footer class="run-foot" aria-hidden="true"><span>송재원 · AI Service Backend</span><span>11 / 13</span></footer>
 </article>
