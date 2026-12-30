@@ -15,26 +15,26 @@
 }
 #profile h1 { font-size: 27pt; line-height: 1.25; letter-spacing: -.06em }
 #profile .identity p { font-size: 12pt; font-weight: 700; color: var(--link-ink); margin-top: 4pt }
-#profile h2 { font-size: 12.5pt; line-height: 17pt; padding-bottom: 3pt; margin: 5pt 0 4pt; border-bottom: .75pt solid var(--rule-strong) }
-#profile h2 a { float: right; font-size: 8.5pt; font-weight: 500 }
+#profile h2 { font-size: 12.5pt; line-height: 17pt; padding-bottom: 3pt; margin: 6pt 0 5pt; border-bottom: .75pt solid var(--rule-strong) }
 #profile dl div { display: flex; align-items: baseline; gap: 7pt }
 #profile dt { font-weight: 700; color: var(--ink) }
 #profile .identity dl { font-size: 9pt; line-height: 1.7 }
 #profile .identity dt { width: 48pt }
-#profile .summary { font-size: 10pt; line-height: 16.5pt }
-#profile .school div { padding: 2pt 0 }
-#profile .school div + div { border-bottom: .5pt solid var(--rule) }
-#profile .education div + div { border-top: .5pt solid var(--rule); margin-top: 2pt; padding-top: 4pt }
+#profile .summary { padding: 4pt 6pt; font-size: 10pt; line-height: 14pt }
+#profile h2:has(+ :is(.school, .expertise, .summary)) { background: #F2F5F8; padding: 2pt 6pt; margin-bottom: 0; border: .6pt solid var(--rule) }
+#profile :is(.school, .expertise, .summary) { border: .6pt solid var(--rule); border-top: 0 }
+#profile .school div { padding: 4pt 6pt }
+#profile .school div + div { border-top: .5pt solid var(--rule) }
 #profile .school dd:last-child { margin-left: auto; color: var(--meta); font-size: 8.75pt }
-#profile .awards dt { width: 58pt }
-#profile .expertise { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14pt; row-gap: 4pt }
-#profile .expertise dt { width: 53pt }
-#profile .expertise dd { font-size: 9pt }
-#profile .projects { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 9pt }
+#profile .school dt { flex: 0 0 150pt }
+#profile .expertise { padding: 5pt 6pt; display: grid; grid-template-columns: 1fr 1fr; column-gap: 10pt; row-gap: 5pt }
+#profile .expertise dt { flex: 0 0 49pt }
+#profile .expertise dd { font-size: 9.25pt }
+#profile .projects { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 9.5pt; line-height: 1.6 }
 #profile .projects th, #profile .projects td { border-bottom: .6pt solid var(--rule); padding: 4pt 5pt; text-align: left; vertical-align: middle }
 #profile .projects thead th { color: var(--th); background: #F2F5F8; padding-block: 5pt }
 #profile .projects a { color: var(--link-ink); font-size: 10pt; text-decoration: underline; text-underline-offset: 2pt }
-#profile .projects span { display: block; font-size: 8.25pt; font-weight: 400; color: var(--meta); margin-top: 2pt }
+#profile .projects span { display: block; font-size: 8.75pt; font-weight: 400; color: var(--meta); margin-top: 2pt }
 #profile .projects b { color: var(--link-ink) }
 
 /* HomeCare AI */
