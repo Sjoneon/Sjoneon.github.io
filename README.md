@@ -2,7 +2,7 @@
 
 > AI 서비스 백엔드 개발자
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-sjoneon.github.io-27374D?style=flat-square)](https://sjoneon.github.io/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-sjoneon.github.io-27374D?style=flat-square)](https://sjoneon.github.io/projects/)
 [![GitHub](https://img.shields.io/badge/GitHub-Sjoneon-181717?style=flat-square&logo=github)](https://github.com/Sjoneon)
 [![Email](https://img.shields.io/badge/Email-spdjdps1649@gmail.com-EA4335?style=flat-square&logo=gmail)](mailto:spdjdps1649@gmail.com)
 
@@ -10,7 +10,7 @@
 
 ## 소개
 
-AI가 판단할 일과 서버가 직접 확인할 일을 나눠 설계합니다. Let’s LATS에서는 AI가 놓친 층간 배관을 원도면과 대조해 판독 규칙을 고쳤습니다. HomeCare AI에서는 AI가 수리비를 바꿔 쓰지 않도록 서버에서 근거 ID를 확인하고 제조사 원문을 보여 줬습니다.
+AI가 판단할 일과 서버가 직접 확인할 일을 나눠 설계합니다. Let’s LATS에서는 AI가 놓친 층간 배관을 원도면과 대조해 판독 규칙을 고쳤습니다. HomeCare AI에서는 국내 수리 사례와 해외 부품 가격을 바탕으로 예상 수리비 범위를 계산했습니다.
 
 C언어로 프로그래밍을 시작해 Spring Boot와 FastAPI로 백엔드를 개발하고 Spring AI로 상담 도구를 연동했습니다.
 
@@ -93,12 +93,12 @@ DaySync에서는 변경할 일정을 찾지 못하면 저장을 막고 채팅으
 - **완료 판정** · SHD 파일 15개를 받았는데 완료 작업이 0건으로 표시되는 문제를 재현했습니다. 검토 버전과 파일 해시를 대조해 4계통을 모두 받은 두 작업과 8계통 중 7개를 받은 작업을 구분했습니다.
 - **실제 파일 검증** · 기존 도면의 48계통 중 필수 값이 확인된 11계통을 LATS에 가져와 저장하고 다시 열었습니다. 장비 모델 105개와 배관 길이 177개가 일치했습니다. 1계통에 용량 주의가 떴습니다. 실내기 94대의 정격전력과 전류가 0으로 바뀌어 두 계통의 사본으로 시험했습니다. 속성 창에서 ‘확인’을 누른 7대는 원래 값으로 돌아왔습니다. ‘취소’를 누른 사본은 0으로 남았습니다. 나머지 87대는 아직 시험하지 않았습니다.
 
-[구형 DWG 변환 오류](https://sjoneon.github.io/projects.html#lats-dwg) · [발표 피드백](https://sjoneon.github.io/projects.html#lats-feedback) · [분석 워커 복구](https://sjoneon.github.io/projects.html#lats-queue) · [다운로드 완료 판정](https://sjoneon.github.io/projects.html#lats-download) · [AI 배관 연결 검증](https://sjoneon.github.io/projects.html#lats-ai) · [도면별 호출 비용](https://sjoneon.github.io/projects.html#lats-cost)
+[구형 DWG 변환 오류](https://sjoneon.github.io/projects/#lats-dwg) · [발표 피드백](https://sjoneon.github.io/projects/#lats-feedback) · [분석 워커 복구](https://sjoneon.github.io/projects/#lats-queue) · [다운로드 완료 판정](https://sjoneon.github.io/projects/#lats-download) · [AI 배관 연결 검증](https://sjoneon.github.io/projects/#lats-ai) · [도면별 호출 비용](https://sjoneon.github.io/projects/#lats-cost)
 
 ### HomeCare AI - 가전 고장 증상 기반 AI 상담 웹 서비스
 **2026.10.01 ~ 10.18 | LG전자 AX School 팀 프로젝트 (5명) | 팀장**
 
-가전제품 수리를 맡기기 전에 증상별 자가점검 방법과 보증기간, 참고 수리비를 확인하는 상담 서비스입니다. AI가 수리비를 임의로 바꿀 위험이 있어 근거 ID만 고르게 했습니다. 서버가 ID를 확인한 뒤 제조사 원문을 그대로 보여 줍니다. 공식 A/S 접수처도 안내합니다.
+가전제품 수리를 맡기기 전에 증상별 자가점검 방법과 보증기간, 참고 수리비를 확인하는 상담 서비스입니다. 자가점검 방법은 제조사 자료에서 찾고, 예상 수리비는 부품별 기준 범위에 방문 월과 시간대별 출장비 할증을 반영했습니다. 공식 A/S 접수처도 안내합니다.
 
 **Tech Stack**
 
@@ -304,7 +304,7 @@ Java로 렌터카를 관리하는 데스크톱 앱을 만들었습니다. MVC로
 
 - **Email:** spdjdps1649@gmail.com
 - **GitHub:** [github.com/Sjoneon](https://github.com/Sjoneon)
-- **Portfolio:** [sjoneon.github.io](https://sjoneon.github.io/)
+- **Portfolio:** [sjoneon.github.io/projects/](https://sjoneon.github.io/projects/)
 
 ---
 
@@ -312,15 +312,15 @@ Java로 렌터카를 관리하는 데스크톱 앱을 만들었습니다. MVC로
 
 이 저장소에는 다음 파일들이 포함되어 있습니다:
 
-- `index.html` - 이력서와 프로젝트 5개를 선택해 볼 수 있는 웹 포트폴리오
-- `portfolio.html` - A4 13페이지 포트폴리오의 페이지 목록 (GitHub Pages가 `_includes/`의 파일을 합쳐 한 페이지로 만들고 인쇄나 PDF 저장 시 페이지 단위로 나뉨)
+- `projects/index.html` - 이력서와 프로젝트 5개를 선택해 볼 수 있는 웹 포트폴리오
+- `index.html` - A4 13페이지 포트폴리오의 페이지 목록 (GitHub Pages가 `_includes/`의 파일을 합쳐 한 페이지로 만들고 인쇄나 PDF 저장 시 페이지 단위로 나뉨)
 - `_includes/` - 페이지별 HTML, 목차, SVG 그림
 - `css/`, `js/` - 화면 스타일과 인쇄 설정, 화면 배율과 MCP 흐름도, 목차 동작
 - `image/` - 프로젝트 화면 및 아키텍처 다이어그램
 - `README.md` - 본 파일 (GitHub용 포트폴리오)
 
 **포트폴리오 보는 방법**
-1. https://sjoneon.github.io/     브라우저에서 열기
+1. https://sjoneon.github.io/projects/     브라우저에서 열기
 
 ---
 
@@ -333,14 +333,15 @@ Java로 렌터카를 관리하는 데스크톱 앱을 만들었습니다. MVC로
 
 ### AI 서비스 개발 경험
 - Spring AI와 FastMCP로 AI 상담 도구 9개를 연결하고 서버 검증과 역할을 분리
-- AI가 고른 근거 ID를 서버에서 확인한 뒤 제조사 점검 방법과 참고 수리비를 원문으로 표시
+- AI가 고른 근거 ID를 서버에서 확인한 뒤 자가점검 방법은 제조사 원문으로 표시
+- 미국·영국·독일의 부품 가격과 기술료, 국내 수리 사례를 바탕으로 부품군별 수리비 범위를 추정
 - 같은 14문항에서 답변 구성 기준을 통과한 문항이 4개에서 14개로 증가 (고정 안내 제외)
 - Gemini가 고른 쓰기 함수 6개와 조회 함수 1개는 FastAPI가 실행하고 나머지 2개는 앱으로 전달
 
 ### 사용자에게 필요한 정보
 - 채팅 한 문장으로 일정과 알람 등록, 수정, 삭제
 - 대기 예약 프로그램은 전화번호로 예약 조회, 쇼핑몰은 체형과 상황에 맞는 상품 검색 지원
-- 일정 관리 앱에서는 저장이 막힌 이유를 채팅으로 알리고 가전 상담에서는 제조사 자료에 나온 수리비를 그대로 표시
+- 일정 관리 앱에서는 저장이 막힌 이유를 채팅으로 알리고 가전 상담에서는 예상 수리비를 서버에서 계산해 범위로 안내
 
 ### 개발 환경
 - C로 최단 경로 탐색 구현, Spring Boot로 쇼핑몰 개발, FastAPI와 Spring AI로 AI 서비스 연동

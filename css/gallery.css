@@ -53,36 +53,38 @@ h1 strong, p strong { color: var(--color-accent); font-weight: 700 }
 p strong { white-space: nowrap }
 .result { color: #006450; white-space: nowrap }
 .intro { margin: 14px 0 52px; font-size: 18px }
-#profile, .resume-row { display: grid; column-gap: 4%; padding: 24px 0; line-height: 1.65 }
-#profile { grid-template-columns: 1fr 35%; align-items: center; padding-block: 32px; scroll-margin-top: 240px }
+#profile, .resume-row { display: grid; line-height: 1.8 }
+#profile { grid-template-columns: 1fr 35%; column-gap: 4%; align-items: center; padding-block: 32px; scroll-margin-top: 240px }
 #profile h1 { font-size: clamp(38px,4vw,58px); font-weight: 800 }
 #profile .intro { margin: 4px 0 16px; font-size: 21px; color: var(--color-accent); font-weight: 700 }
-#profile p { max-width: 39em; text-wrap: pretty }
-#profile p + p { margin-top: 8px }
+.introduction > p { padding: 16px 20px; text-wrap: pretty }
 #gallery dl { margin: 0 }
 #gallery dl div { display: grid; grid-template-columns: 160px 1fr; gap: 12px }
-#gallery dl div + div { margin-top: 7px }
+#gallery dl div + div { margin-top: 12px }
 #gallery dt { color: var(--color-primary); font-weight: 650 }
-#gallery dd { font-size: 16px; color: var(--color-secondary); font-weight: 400; letter-spacing: -.025em }
+#gallery dd { font-size: 16px; color: var(--color-secondary); font-weight: 400; letter-spacing: 0 }
 #gallery .contact dl div { grid-template-columns: 92px 1fr }
 .contact { border-left: 1px solid var(--color-border); padding-left: 28px }
 .contact dd a { overflow-wrap: anywhere }
-.resume-row { grid-template-columns: 17% 1fr; border-top: 1px solid var(--color-border) }
+.resume-row { grid-template-columns: 21% 1fr; border: 1px solid var(--color-border); margin-bottom: 20px }
 .resume-row h2, #work { margin: 0; font-size: 22px; line-height: 1.45; letter-spacing: -.045em }
-#gallery .schooling dl div { grid-template-columns: 1fr 1.35fr auto; align-items: baseline }
-#gallery .education dl div + div { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--color-border) }
+.resume-row h2 { background: #f1f4f8; padding: 17px 16px }
+#gallery .schooling dl div { grid-template-columns: 240px 1fr auto; align-items: baseline; padding: 16px 20px }
+#gallery .schooling dl div + div { margin-top: 0; border-top: 1px solid var(--color-border) }
 .schooling dd:last-child { font-variant-numeric: tabular-nums; text-align: right }
-#skills dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px }
-#gallery #skills dl div { grid-template-columns: 98px 1fr; margin: 0; gap: 6px }
-#work { scroll-margin-top: 16px; border-top: 1px solid var(--color-primary); padding-block: 24px 16px }
+#skills dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; padding: 16px 20px }
+#gallery #skills dl div { grid-template-columns: 1fr; margin: 0; gap: 2px }
+#work { scroll-margin-top: 16px; padding-block: 12px 20px }
+.back-top { display: block; width: fit-content; margin: 20px 0 0 auto; padding: 10px 0 10px 14px; color: var(--color-accent); font-weight: 600 }
 .project-list > * { display: grid; grid-template-columns: 21% 1fr 22%; column-gap: 3%; align-items: baseline }
 .column-labels { background: #f1f4f8; padding: 10px 14px; font-size: 14px; color: var(--color-secondary) }
-.project-list a { padding: 21px 14px; border-bottom: 1px solid var(--color-border) }
-.project-list a:hover, .project-list a:focus-visible { background: #eff6ff }
+.project-list > :is(a, .project-pair) { padding: 28px 14px; border-bottom: 1px solid var(--color-border) }
+.project-list > a:hover, .project-list > a:focus-visible { background: #eff6ff }
 .project-list h3 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.04em; line-height: 1.4 }
-.project-list h3::after { content: "↗"; color: var(--color-accent); font-size: 15px; margin-left: 8px }
-.project-name p, .project-list .stack { font-size: 14px; overflow-wrap: anywhere }
-.outcome p:first-child { color: var(--color-primary); margin-bottom: 4px }
+.project-list > a h3::after, .project-pair h3 a::after { content: "↗"; color: var(--color-accent); font-size: 15px; margin-left: 8px }
+.project-name p, .project-list .stack { font-size: 15px; line-height: 1.75; overflow-wrap: anywhere }
+.outcome { line-height: 1.8; text-wrap: pretty }
+.outcome p:first-child { color: var(--color-primary); margin-bottom: 10px }
 .outcome b { color: var(--color-accent) }
 main { padding-bottom: 72px }
 main:has(article:not([hidden])) {
@@ -141,11 +143,12 @@ figcaption { margin-top: 6px; color: var(--color-secondary); font-size: 14px }
   #project-menu a { padding-block: 0 }
 }
 @media(max-width:900px) {
-  #profile, .resume-row { grid-template-columns: 1fr; gap: 16px; padding: 24px 0 }
+  #profile { grid-template-columns: 1fr; gap: 16px; padding: 24px 0 }
   .contact { padding-left: 0; border: 0 }
   #profile .intro { font-size: 18px }
-  .resume-row h2 { margin-bottom: 0 }
-  #gallery .schooling dl div { grid-template-columns: 1fr auto; gap: 3px 10px }
+  .resume-row { grid-template-columns: 1fr }
+  .resume-row h2 { padding: 12px 16px }
+  #gallery .schooling dl div { padding: 14px 16px; grid-template-columns: 1fr auto; gap: 3px 10px }
   .schooling dd:first-of-type { grid-column: 1 / -1; grid-row: 2 }
   #gallery .schooling dd:last-child { font-size: 14px }
   #skills dl { grid-template-columns: 1fr }
@@ -166,14 +169,13 @@ figcaption { margin-top: 6px; color: var(--color-secondary); font-size: 14px }
   .screens { grid-template-columns: 1fr }
   .mobile-shots { grid-template-columns: 1fr 1fr; padding: 15px }
   .column-labels { display: none }
-  .project-list a { grid-template-columns: 1fr; padding: 22px 0; gap: 10px }
+  .project-list > :is(a, .project-pair) { grid-template-columns: 1fr; padding: 26px 0; gap: 14px }
   .project-name h3 { justify-content: space-between }
-  .project-list .stack { color: var(--color-accent) }
+  .project-list .stack { color: var(--color-secondary) }
   #gallery .schooling dl div { grid-template-columns: 1fr; gap: 2px }
   .schooling dd:first-of-type { grid-row: auto }
   #gallery .schooling dd:last-child { text-align: left }
-  #gallery #skills dl div { grid-template-columns: 1fr; gap: 0 }
-  #profile p:not(.intro) { font-size: 15px }
+  .introduction > p, #skills dl { padding: 14px 16px }
   nav { gap: 12px; font-size: 12px }
   .brand { font-size: 16px }
   .intro { font-size: 16px; margin-bottom: 32px }
